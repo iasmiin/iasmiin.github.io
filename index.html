@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iasmin Bordin · Portfólio</title>
+<meta name="description" content="Portfólio de Iasmin Bordin: Machine Learning, dados, otimização de rotas e engenharia mecatrônica.">
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #ffffff; --ink: #1c1b1a; --muted: #6b6862; --line: #e4e1da;
+    --accent: #6d28d9; --accent-soft: #ede9fe;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  main { max-width: 960px; margin: 0 auto; padding: 56px 20px 64px; }
+  a { color: var(--accent); }
+  header p.kicker { margin: 0 0 6px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  h1 { font-size: clamp(32px, 5vw, 44px); line-height: 1.1; margin: 0 0 14px; letter-spacing: -.02em; }
+  .lede { font-size: 18px; color: var(--muted); max-width: 680px; margin: 0; }
+  .contacts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 9px; border: 1px solid var(--line);
+    background: var(--card); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14px; }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { background: #5b21b6; color: #fff; }
+  h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 52px 0 14px; font-weight: 600; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+  .featured { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; }
+  @media (max-width: 760px) { .featured { grid-template-columns: 1fr; } }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 2px 9px; border-radius: 99px; margin-bottom: 10px; }
+  h3 { font-size: 22px; margin: 0 0 8px; letter-spacing: -.01em; }
+  .card p { margin: 0 0 12px; }
+  .muted { color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 16px; }
+  .chips span { font-size: 12.5px; padding: 2px 9px; border-radius: 6px; background: var(--bg); color: var(--muted); }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kpi { background: var(--bg); border-radius: 12px; padding: 16px; }
+  .kpi b { display: block; font-size: 28px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .kpi span { font-size: 13px; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .grid .card { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+  .grid .card .body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+  .grid .card .body .actions { margin-top: auto; }
+  .grid h3 { font-size: 18px; }
+  .grid p { font-size: 15px; }
+  .thumb { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; background: var(--bg); border-bottom: 1px solid var(--line); display: block; }
+  .thumb.placeholder { display: grid; place-items: center; color: var(--accent); }
+  .about { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 760px) { .about { grid-template-columns: 1fr; } }
+  .about h4 { margin: 0 0 6px; font-size: 15px; }
+  .about p { margin: 0; font-size: 15px; color: var(--muted); }
+  footer { margin-top: 56px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="kicker">Portfólio</p>
+    <h1>Iasmin Bordin</h1>
+    <p class="lede">Engenheira Mecatrônica e desenvolvedora backend. Transformo problemas de operação em software, com Machine Learning, dados geoespaciais e algoritmos de otimização.</p>
+    <div class="contacts">
+      <a class="btn" href="https://www.linkedin.com/in/iasmin-bordin">LinkedIn</a>
+      <a class="btn" href="https://github.com/iasmiin">GitHub</a>
+    </div>
+  </header>
+
+  <h2>Projeto em destaque</h2>
+  <article class="card featured">
+    <div>
+      <span class="tag">Machine Learning</span>
+      <h3>Preço Justo SP</h3>
+      <p>Modelo que estima o aluguel ou o preço de venda de um apartamento em São Paulo e diz se um anúncio está <strong>abaixo, dentro ou acima do mercado</strong>. Foi treinado com mais de 13 mil anúncios reais e comparado com a estimativa tradicional (preço do m² no bairro). Roda direto no navegador.</p>
+      <div class="chips"><span>Python</span><span>scikit-learn</span><span>Gradient Boosting</span><span>pandas</span><span>JavaScript</span></div>
+      <div class="actions">
+        <a class="btn primary" href="https://iasmiin.github.io/preco-justo-sp/">Testar o modelo</a>
+        <a class="btn" href="https://github.com/iasmiin/preco-justo-sp">Código</a>
+      </div>
+    </div>
+    <div class="kpis" aria-label="Resultados no conjunto de teste">
+      <div class="kpi"><b>11%</b><span>erro mediano na venda</span></div>
+      <div class="kpi"><b>0,90</b><span>R² na venda</span></div>
+      <div class="kpi"><b>−22%</b><span>de erro vs. preço do m² do bairro</span></div>
+      <div class="kpi"><b>13 mil</b><span>anúncios reais, 96 bairros</span></div>
+    </div>
+  </article>
+
+  <h2>Outros projetos</h2>
+  <div class="grid">
+    <article class="card">
+      <img class="thumb" src="https://raw.githubusercontent.com/iasmiin/blender-data-generation-tool/main/docs/images/sample_output_grid.png" alt="Imagens sintéticas de um parafuso renderizadas de vários ângulos">
+      <div class="body">
+        <span class="tag">Deep Learning · TCC</span>
+        <h3>Dados sintéticos para visão computacional</h3>
+        <p>Add-on em Python para o Blender que gera automaticamente datasets de imagens de peças mecânicas para treinar redes neurais, sem precisar fotografar e rotular cada peça.</p>
+        <div class="chips"><span>Python</span><span>Blender API</span><span>Visão computacional</span></div>
+        <div class="actions"><a class="btn" href="https://github.com/iasmiin/blender-data-generation-tool">Código</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="thumb placeholder" aria-hidden="true">
+        <svg width="96" height="64" viewBox="0 0 96 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 52 C 24 52, 22 30, 38 30 S 52 12, 66 14 S 82 34, 86 12" stroke-dasharray="5 6"/>
+          <circle cx="10" cy="52" r="5" fill="currentColor"/><circle cx="38" cy="30" r="4"/><circle cx="66" cy="14" r="4"/><circle cx="86" cy="12" r="5" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="body">
+        <span class="tag">Otimização · Em andamento</span>
+        <h3>Roteirização de coleta de resíduos</h3>
+        <p>Backend e motor de roteirização de uma plataforma de planejamento de coleta. Estima a geração de resíduos por endereço com dados do Censo (IBGE), compara cenários de frota e gera rotas otimizadas.</p>
+        <div class="chips"><span>FastAPI</span><span>PostGIS</span><span>VROOM</span><span>OpenRouteService</span></div>
+        <div class="actions"><span class="muted" style="font-size:14px">Código privado</span></div>
+      </div>
+    </article>
+    <article class="card">
+      <img class="thumb" src="https://raw.githubusercontent.com/iasmiin/servopneumatic-position-control/main/docs/images/test_bench.png" alt="Bancada de testes servopneumática">
+      <div class="body">
+        <span class="tag">Controle · Projeto em equipe</span>
+        <h3>Controle de posição servopneumático</h3>
+        <p>Identificação de sistema no MATLAB e projeto de controladores P, PI e PID para posicionar um cilindro pneumático, com supervisório em Elipse E3 e LabVIEW.</p>
+        <div class="chips"><span>MATLAB</span><span>LabVIEW</span><span>Controle</span></div>
+        <div class="actions"><a class="btn" href="https://github.com/iasmiin/servopneumatic-position-control">Código</a></div>
+      </div>
+    </article>
+  </div>
+
+  <h2>Sobre</h2>
+  <div class="card about">
+    <div><h4>Formação</h4><p>Engenharia Mecatrônica pelo Instituto Federal de Santa Catarina (IFSC).</p></div>
+    <div><h4>Dados e IA</h4><p>Python, pandas, NumPy, scikit-learn, PyTorch.</p></div>
+    <div><h4>Backend e geo</h4><p>FastAPI, PostgreSQL/PostGIS, pgRouting, QGIS, Docker, AWS.</p></div>
+  </div>
+
+  <footer>Iasmin Bordin · <a href="https://www.linkedin.com/in/iasmin-bordin">LinkedIn</a> · <a href="https://github.com/iasmiin">GitHub</a></footer>
+</main>
+</body>
+</html>
