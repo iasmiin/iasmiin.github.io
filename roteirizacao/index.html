@@ -63,15 +63,16 @@
 
   <h2>O problema</h2>
   <p>Planejar a coleta de uma cidade costuma ser manual: alguém desenha as rotas no mapa e estima, na experiência, quantos caminhões e turnos são necessários. É difícil responder perguntas como <em>"e se usarmos um caminhão maior?"</em> ou <em>"quanto custa coletar o orgânico separado?"</em>.</p>
-  <p>O objetivo foi transformar isso em um fluxo automático. A pessoa que opera informa os parâmetros da operação e recebe cenários comparáveis em custo. A rota escolhida vai direto para o sistema de rastreamento dos caminhões.</p>
+  <p>O objetivo foi transformar isso em um fluxo automático, integrado à plataforma de rastreamento que a operação já usava. A pessoa que opera preenche um formulário e recebe cenários comparáveis em custo. A rota escolhida vai direto para os caminhões.</p>
 
-  <h2>Como funciona para quem opera</h2>
+  <h2>Como funciona o fluxo</h2>
   <div class="flow">
-    <div><span>01</span><b>Entrada</b>Bairro, tipos de endereço, caminhões, jornada, pausas, garagem e transbordo.</div>
-    <div><span>02</span><b>Processamento</b>O sistema estima o lixo por endereço e calcula as rotas de cada cenário.</div>
-    <div><span>03</span><b>Cenários</b>Compara as frotas por custo mensal e investimento e recomenda a melhor.</div>
-    <div><span>04</span><b>Rotas</b>Gera o plano da semana e, só após confirmação, programa os caminhões.</div>
+    <div><span>01</span><b>Formulário</b>Quem opera preenche um formulário na própria plataforma de rastreamento: bairro, tipos de endereço, caminhões, jornada, pausas, garagem e transbordo.</div>
+    <div><span>02</span><b>Processamento</b>Ao enviar, o formulário redireciona para a API, que busca as respostas, estima o lixo e calcula as rotas, com uma página de progresso.</div>
+    <div><span>03</span><b>Cenários</b>Uma página servida pela API compara as frotas por custo mensal e investimento e recomenda a melhor.</div>
+    <div><span>04</span><b>Publicação</b>Só após a confirmação, a API programa as rotas do cenário escolhido nos caminhões.</div>
   </div>
+  <p class="note" style="margin-top:14px">Depois, uma equipe contratada desenvolveu uma interface própria para operadores. O que está descrito aqui é o meu trabalho: o backend, o motor de roteirização e a integração por formulários.</p>
 
   <h2>Arquitetura</h2>
   <div class="card">
@@ -94,7 +95,7 @@
           <rect x="10" y="112" width="180" height="58" rx="10" fill="#f6f5f2" stroke="#e4e1da"/>
           <text x="22" y="136" fill="#1c1b1a" font-weight="600">Setores censitários</text><text x="22" y="156" fill="#6b6862" font-size="12">renda e moradores (IBGE)</text>
           <rect x="10" y="184" width="180" height="58" rx="10" fill="#f6f5f2" stroke="#e4e1da"/>
-          <text x="22" y="208" fill="#1c1b1a" font-weight="600">Parâmetros da operação</text><text x="22" y="228" fill="#6b6862" font-size="12">caminhões, jornada, custos</text>
+          <text x="22" y="208" fill="#1c1b1a" font-weight="600">Formulário da operação</text><text x="22" y="228" fill="#6b6862" font-size="12">na plataforma de rastreamento</text>
         </g>
         <!-- api box -->
         <rect x="222" y="34" width="410" height="250" rx="14" fill="#ede9fe" stroke="#c4b5fd"/>
@@ -123,7 +124,7 @@
           <path d="M632 200 C646 200, 646 120, 658 115"/><path d="M632 220 C646 220, 648 196, 658 195"/>
         </g>
       </svg>
-      <figcaption>Fluxo de dados da API. VROOM e OpenRouteService rodam como serviços próprios (containers Docker), sem depender de APIs pagas.</figcaption>
+      <figcaption>Fluxo de dados da API. VROOM e OpenRouteService rodam em containers Docker que coloquei em uma instância AWS EC2, sem depender de APIs pagas.</figcaption>
     </figure>
   </div>
 
@@ -151,8 +152,12 @@
       <p>O mesmo processo roda para cada opção de frota. Cada cenário recebe um custo mensal (equipe, motorista e custo por km) e o investimento nos veículos. Para comparar, o sistema usa <code>custo mensal + investimento ÷ 60</code>, amortizando a compra em 5 anos, e destaca o cenário recomendado.</p>
     </div></div>
     <div class="step"><div class="num">6</div><div>
-      <h3>Programação da frota e relatório</h3>
-      <p>Depois da confirmação, o plano da semana (que caminhão faz qual rota, em que dia e horário) é publicado na plataforma de rastreamento dos veículos, com renovação automática das credenciais da integração. Um relatório em Excel resume as rotas, as cargas e os custos.</p>
+      <h3>Integração com a plataforma de rastreamento</h3>
+      <p>A entrada de dados usa os formulários da própria plataforma de rastreamento da frota: quando o formulário é enviado, ele redireciona para a API, que busca as respostas e dispara o cálculo. No final, as rotas do cenário escolhido são programadas de volta na plataforma, com renovação automática das credenciais da integração. Um relatório em Excel resume as rotas, as cargas e os custos.</p>
+    </div></div>
+    <div class="step"><div class="num">7</div><div>
+      <h3>Infraestrutura própria na nuvem</h3>
+      <p>Coloquei os dois motores de roteamento, VROOM e OpenRouteService, em containers Docker e fiz o deploy em uma instância AWS EC2. Assim, o cálculo de rotas roda em servidor próprio, sem depender de APIs pagas nem de limites de uso de terceiros.</p>
     </div></div>
   </div>
 
@@ -175,7 +180,7 @@
     </div>
   </div>
 
-  <p class="note" style="margin-top:28px">O código e a interface pertencem à empresa onde o projeto foi desenvolvido, por isso não estão públicos. Esta página descreve o problema, a arquitetura e o meu trabalho, sem dados de clientes. Posso mostrar mais detalhes em uma conversa.</p>
+  <p class="note" style="margin-top:28px">O código pertence à empresa onde o projeto foi desenvolvido, por isso não estão públicos. Esta página descreve o problema, a arquitetura e o meu trabalho, sem dados de clientes. Posso mostrar mais detalhes em uma conversa.</p>
 
   <footer><a href="../">← Voltar ao portfólio</a> · Iasmin Bordin · <a href="https://www.linkedin.com/in/iasmin-bordin">LinkedIn</a> · <a href="https://github.com/iasmiin">GitHub</a></footer>
 </main>
