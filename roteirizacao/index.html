@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roteirização de coleta de resíduos · Iasmin Bordin</title>
+<meta name="description" content="Estudo de caso: backend e motor de roteirização para planejar a coleta de resíduos de uma cidade, da estimativa de lixo por endereço até a programação das rotas na frota.">
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #ffffff; --ink: #1c1b1a; --muted: #6b6862; --line: #e4e1da;
+    --accent: #6d28d9; --accent-soft: #ede9fe; --green: #15803d; --green-soft: #dcfce7;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  main { max-width: 900px; margin: 0 auto; padding: 40px 20px 64px; }
+  a { color: var(--accent); }
+  .back { font-size: 14px; text-decoration: none; font-weight: 600; }
+  .kicker { margin: 28px 0 6px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  h1 { font-size: clamp(30px, 4.6vw, 42px); line-height: 1.12; margin: 0 0 14px; letter-spacing: -.02em; }
+  .lede { font-size: 18px; color: var(--muted); margin: 0; max-width: 720px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; font-size: 14px; color: var(--muted); }
+  .meta b { color: var(--ink); font-weight: 600; }
+  h2 { font-size: 22px; margin: 48px 0 12px; letter-spacing: -.01em; }
+  h3 { font-size: 17px; margin: 0 0 6px; }
+  p { margin: 0 0 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  @media (max-width: 720px) { .flow { grid-template-columns: 1fr 1fr; } }
+  .flow div { background: var(--bg); border-radius: 10px; padding: 14px; font-size: 14px; color: var(--muted); }
+  .flow b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 2px; }
+  .flow span { display: inline-block; font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+  figure { margin: 0; }
+  figure svg { width: 100%; height: auto; display: block; }
+  figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; }
+  .steps { display: grid; gap: 14px; }
+  .step { display: grid; grid-template-columns: 40px 1fr; gap: 14px; }
+  .num { width: 32px; height: 32px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; display: grid; place-items: center; font-size: 15px; }
+  .step p { margin: 0; color: var(--muted); font-size: 15px; }
+  code { font: 14px ui-monospace, SFMono-Regular, Consolas, monospace; background: var(--bg); padding: 1px 6px; border-radius: 5px; }
+  .formula { font: 15px ui-monospace, SFMono-Regular, Consolas, monospace; background: var(--bg); border-radius: 10px; padding: 14px 16px; margin: 10px 0 14px; overflow-x: auto; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
+  ul { margin: 0; padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips span { font-size: 13px; padding: 3px 10px; border-radius: 6px; background: var(--card); border: 1px solid var(--line); }
+  .note { font-size: 14px; color: var(--muted); background: var(--card); border: 1px dashed var(--line); border-radius: 10px; padding: 14px 16px; }
+  footer { margin-top: 56px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">← Voltar ao portfólio</a>
+
+  <p class="kicker">Estudo de caso · Otimização e dados geoespaciais</p>
+  <h1>Roteirização de coleta de resíduos</h1>
+  <p class="lede">Backend e motor de roteirização de uma plataforma que planeja a coleta de lixo de uma cidade. O sistema estima quanto lixo cada endereço gera, testa cenários de frota, calcula as rotas pelas ruas e programa cada caminhão na semana.</p>
+  <div class="meta">
+    <span><b>Papel:</b> desenvolvi todo o backend e o motor de roteirização</span>
+    <span><b>Ano:</b> 2026</span>
+    <span><b>Tipo:</b> projeto profissional (código privado)</span>
+  </div>
+
+  <h2>O problema</h2>
+  <p>Planejar a coleta de uma cidade costuma ser manual: alguém desenha as rotas no mapa e estima, na experiência, quantos caminhões e turnos são necessários. É difícil responder perguntas como <em>"e se usarmos um caminhão maior?"</em> ou <em>"quanto custa coletar o orgânico separado?"</em>.</p>
+  <p>O objetivo foi transformar isso em um fluxo automático. A pessoa que opera informa os parâmetros da operação e recebe cenários comparáveis em custo. A rota escolhida vai direto para o sistema de rastreamento dos caminhões.</p>
+
+  <h2>Como funciona para quem opera</h2>
+  <div class="flow">
+    <div><span>01</span><b>Entrada</b>Bairro, tipos de endereço, caminhões, jornada, pausas, garagem e transbordo.</div>
+    <div><span>02</span><b>Processamento</b>O sistema estima o lixo por endereço e calcula as rotas de cada cenário.</div>
+    <div><span>03</span><b>Cenários</b>Compara as frotas por custo mensal e investimento e recomenda a melhor.</div>
+    <div><span>04</span><b>Rotas</b>Gera o plano da semana e, só após confirmação, programa os caminhões.</div>
+  </div>
+
+  <h2>Arquitetura</h2>
+  <div class="card">
+    <figure>
+      <svg viewBox="0 0 820 300" role="img" aria-labelledby="arch-title arch-desc" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+        <title id="arch-title">Arquitetura do sistema de roteirização</title>
+        <desc id="arch-desc">Dados do Censo e do cadastro de endereços entram na estimativa de resíduos. Depois o VROOM ordena as paradas, o algoritmo divide em rotas respeitando capacidade e jornada, o OpenRouteService traça as ruas, os cenários são comparados por custo e a rota escolhida é publicada no rastreamento da frota e em um relatório Excel.</desc>
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b6862"/></marker>
+        </defs>
+        <g font-size="12" fill="#6b6862">
+          <text x="10" y="22" font-weight="700" letter-spacing=".06em">DADOS</text>
+          <text x="232" y="22" font-weight="700" letter-spacing=".06em">API FASTAPI (MEU CÓDIGO)</text>
+          <text x="660" y="22" font-weight="700" letter-spacing=".06em">SAÍDA</text>
+        </g>
+        <!-- data -->
+        <g font-size="13">
+          <rect x="10" y="40" width="180" height="58" rx="10" fill="#f6f5f2" stroke="#e4e1da"/>
+          <text x="22" y="64" fill="#1c1b1a" font-weight="600">Cadastro de endereços</text><text x="22" y="84" fill="#6b6862" font-size="12">IBGE (CNEFE), por tipo</text>
+          <rect x="10" y="112" width="180" height="58" rx="10" fill="#f6f5f2" stroke="#e4e1da"/>
+          <text x="22" y="136" fill="#1c1b1a" font-weight="600">Setores censitários</text><text x="22" y="156" fill="#6b6862" font-size="12">renda e moradores (IBGE)</text>
+          <rect x="10" y="184" width="180" height="58" rx="10" fill="#f6f5f2" stroke="#e4e1da"/>
+          <text x="22" y="208" fill="#1c1b1a" font-weight="600">Parâmetros da operação</text><text x="22" y="228" fill="#6b6862" font-size="12">caminhões, jornada, custos</text>
+        </g>
+        <!-- api box -->
+        <rect x="222" y="34" width="410" height="250" rx="14" fill="#ede9fe" stroke="#c4b5fd"/>
+        <g font-size="13">
+          <rect x="238" y="50" width="180" height="56" rx="10" fill="#fff" stroke="#c4b5fd"/>
+          <text x="250" y="73" fill="#1c1b1a" font-weight="600">1. Estimativa de resíduos</text><text x="250" y="92" fill="#6b6862" font-size="12">kg e litros por endereço</text>
+          <rect x="436" y="50" width="180" height="56" rx="10" fill="#fff" stroke="#c4b5fd"/>
+          <text x="448" y="73" fill="#1c1b1a" font-weight="600">2. Ordem ótima</text><text x="448" y="92" fill="#6b6862" font-size="12">VROOM (roteirização)</text>
+          <rect x="436" y="124" width="180" height="56" rx="10" fill="#fff" stroke="#c4b5fd"/>
+          <text x="448" y="147" fill="#1c1b1a" font-weight="600">3. Divisão em rotas</text><text x="448" y="166" fill="#6b6862" font-size="12">capacidade + jornada</text>
+          <rect x="238" y="124" width="180" height="56" rx="10" fill="#fff" stroke="#c4b5fd"/>
+          <text x="250" y="147" fill="#1c1b1a" font-weight="600">4. Traçado nas ruas</text><text x="250" y="166" fill="#6b6862" font-size="12">OpenRouteService</text>
+          <rect x="238" y="198" width="378" height="70" rx="10" fill="#fff" stroke="#c4b5fd"/>
+          <text x="250" y="222" fill="#1c1b1a" font-weight="600">5. Cenários de frota</text><text x="250" y="242" fill="#6b6862" font-size="12">repete 1 a 4 para cada frota e ranqueia por custo:</text><text x="250" y="259" fill="#6b6862" font-size="12">OPEX mensal + CAPEX amortizado em 5 anos</text>
+        </g>
+        <!-- outputs -->
+        <g font-size="13">
+          <rect x="660" y="76" width="150" height="70" rx="10" fill="#dcfce7" stroke="#86efac"/>
+          <text x="672" y="100" fill="#14532d" font-weight="600">Programação</text><text x="672" y="118" fill="#14532d" font-size="12">rotas no rastreador</text><text x="672" y="134" fill="#14532d" font-size="12">de cada caminhão</text>
+          <rect x="660" y="166" width="150" height="58" rx="10" fill="#dcfce7" stroke="#86efac"/>
+          <text x="672" y="190" fill="#14532d" font-weight="600">Relatório Excel</text><text x="672" y="208" fill="#14532d" font-size="12">rotas, cargas, custos</text>
+        </g>
+        <g stroke="#6b6862" stroke-width="1.5" fill="none" marker-end="url(#ah)">
+          <path d="M190 69 H236"/><path d="M190 141 C214 141, 214 90, 236 86"/><path d="M190 213 C212 213, 216 238, 236 236"/>
+          <path d="M418 78 H434"/><path d="M526 106 V122"/><path d="M436 152 H420"/><path d="M328 180 V196"/>
+          <path d="M632 200 C646 200, 646 120, 658 115"/><path d="M632 220 C646 220, 648 196, 658 195"/>
+        </g>
+      </svg>
+      <figcaption>Fluxo de dados da API. VROOM e OpenRouteService rodam como serviços próprios (containers Docker), sem depender de APIs pagas.</figcaption>
+    </figure>
+  </div>
+
+  <h2>O que eu construí</h2>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><div>
+      <h3>Estimativa de lixo por endereço com dados do Censo</h3>
+      <p>Cada endereço do cadastro do IBGE é localizado no seu setor censitário (cruzamento ponto-polígono com GeoPandas e Shapely). A renda média do setor define a faixa de geração de lixo por pessoa, e o número médio de moradores define o volume da casa.</p>
+      <div class="formula">peso (kg) = geração por pessoa (faixa de renda) × moradores × % da fração (seco ou orgânico)<br>volume (L) = peso ÷ densidade (seco 0,2 kg/L · orgânico 0,5 kg/L)</div>
+    </div></div>
+    <div class="step"><div class="num">2</div><div>
+      <h3>Ordem de visita otimizada</h3>
+      <p>Os pontos vão para o <strong>VROOM</strong>, um otimizador open source de roteamento de veículos, que devolve a melhor ordem saindo da garagem e terminando no transbordo. Pontos consecutivos a menos de 80 m são agrupados em uma parada só, o que reduz o número de paradas do caminhão.</p>
+    </div></div>
+    <div class="step"><div class="num">3</div><div>
+      <h3>Divisão em rotas que respeitam o caminhão e a jornada</h3>
+      <p>Seguindo a ordem otimizada, um algoritmo guloso fecha uma rota sempre que a próxima parada estouraria o peso, o volume (já considerando a compactação) ou o tempo da jornada. O tempo inclui deslocamento, tempo por ponto, pausas e a ida ao transbordo e ao aterro. Também suporta mais de um turno por dia.</p>
+    </div></div>
+    <div class="step"><div class="num">4</div><div>
+      <h3>Traçado real pelas ruas</h3>
+      <p>Cada rota é traçada no <strong>OpenRouteService</strong> para ter a geometria e a distância reais. Como o serviço aceita até 50 pontos por chamada, dividi as rotas longas em blocos que se sobrepõem em um ponto, mantendo o traçado contínuo. Se o serviço falhar, a distância cai para uma estimativa em linha reta (Haversine) em vez de quebrar o processo.</p>
+    </div></div>
+    <div class="step"><div class="num">5</div><div>
+      <h3>Comparação de cenários de frota</h3>
+      <p>O mesmo processo roda para cada opção de frota. Cada cenário recebe um custo mensal (equipe, motorista e custo por km) e o investimento nos veículos. Para comparar, o sistema usa <code>custo mensal + investimento ÷ 60</code>, amortizando a compra em 5 anos, e destaca o cenário recomendado.</p>
+    </div></div>
+    <div class="step"><div class="num">6</div><div>
+      <h3>Programação da frota e relatório</h3>
+      <p>Depois da confirmação, o plano da semana (que caminhão faz qual rota, em que dia e horário) é publicado na plataforma de rastreamento dos veículos, com renovação automática das credenciais da integração. Um relatório em Excel resume as rotas, as cargas e os custos.</p>
+    </div></div>
+  </div>
+
+  <h2>Tecnologias e decisões</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Stack</h3>
+      <div class="chips" style="margin-top:10px">
+        <span>Python</span><span>FastAPI</span><span>Pydantic v2</span><span>GeoPandas</span><span>Shapely</span><span>pandas</span><span>httpx (async)</span><span>VROOM</span><span>OpenRouteService</span><span>Docker</span><span>AWS EC2</span><span>openpyxl</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Decisões de engenharia</h3>
+      <ul>
+        <li>Dados geográficos carregados uma vez na memória ao iniciar, para responder rápido.</li>
+        <li>Validação de todos os parâmetros com Pydantic antes de calcular.</li>
+        <li>Nenhuma rota é publicada sem a confirmação de quem opera.</li>
+        <li>Falhas de serviços externos não derrubam o cálculo: há alternativas e avisos no relatório.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="note" style="margin-top:28px">O código e a interface pertencem à empresa onde o projeto foi desenvolvido, por isso não estão públicos. Esta página descreve o problema, a arquitetura e o meu trabalho, sem dados de clientes. Posso mostrar mais detalhes em uma conversa.</p>
+
+  <footer><a href="../">← Voltar ao portfólio</a> · Iasmin Bordin · <a href="https://www.linkedin.com/in/iasmin-bordin">LinkedIn</a> · <a href="https://github.com/iasmiin">GitHub</a></footer>
+</main>
+</body>
+</html>
