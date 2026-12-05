@@ -114,8 +114,7 @@
   <div class="steps">
     <div class="step"><div class="num">1</div><div>
       <h3>Estimativa de lixo por endereço com dados do Censo</h3>
-      <p>Cada endereço do cadastro do IBGE é localizado no seu setor censitário (cruzamento ponto-polígono com GeoPandas e Shapely). A renda média do setor define a faixa de geração de lixo por pessoa, e o número médio de moradores define o volume da casa.</p>
-      <div class="formula">peso (kg) = geração por pessoa (faixa de renda) × moradores × % da fração (seco ou orgânico)<br>volume (L) = peso ÷ densidade (seco 0,2 kg/L · orgânico 0,5 kg/L)</div>
+      <p>Cada endereço do cadastro do IBGE é localizado no seu setor censitário (cruzamento ponto-polígono com GeoPandas e Shapely). A renda média do setor define a faixa de geração de lixo por pessoa, e o número médio de moradores define quantas pessoas vivem ali. O resultado sai em quilos por dia, separado em lixo seco e orgânico, e é convertido em litros pela densidade de cada tipo, para saber quanto espaço ocupa no caminhão.</p>
     </div></div>
     <div class="step"><div class="num">2</div><div>
       <h3>Ordem de visita otimizada</h3>
