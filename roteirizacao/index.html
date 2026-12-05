@@ -45,6 +45,18 @@
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .chips span { font-size: 13px; padding: 3px 10px; border-radius: 6px; background: var(--card); border: 1px solid var(--line); }
   .note { font-size: 14px; color: var(--muted); background: var(--card); border: 1px dashed var(--line); border-radius: 10px; padding: 14px 16px; }
+  .diag-tall { display: none !important; }
+  @media (max-width: 640px) { .diag-wide { display: none !important; } .diag-tall { display: block !important; max-width: 380px; margin: 0 auto; } }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
+  summary { cursor: pointer; padding: 14px 18px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--accent); font-weight: 700; }
+  details[open] summary::after { content: "−"; }
+  summary small { display: block; font-weight: 400; color: var(--muted); font-size: 14px; }
+  details pre { margin: 0; padding: 18px; background: #1c1b1a; color: #ece9e2; font: 13.5px/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; overflow-x: auto; }
+  details pre code { background: none; padding: 0; color: inherit; font: inherit; border-radius: 0; }
+  details pre .c { color: #a8a29e; } details pre .k { color: #c4b5fd; } details pre .s { color: #86efac; }
+  details .why { padding: 12px 18px 16px; font-size: 14.5px; color: var(--muted); margin: 0; }
   footer { margin-top: 56px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; }
 </style>
 </head>
@@ -77,54 +89,9 @@
   <h2>Arquitetura</h2>
   <div class="card">
     <figure>
-      <svg viewBox="0 0 820 300" role="img" aria-labelledby="arch-title arch-desc" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
-        <title id="arch-title">Arquitetura do sistema de roteirização</title>
-        <desc id="arch-desc">Dados do Censo e do cadastro de endereços entram na estimativa de resíduos. Depois o VROOM ordena as paradas, o algoritmo divide em rotas respeitando capacidade e jornada, o OpenRouteService traça as ruas, os cenários são comparados por custo e a rota escolhida é publicada no rastreamento da frota e em um relatório Excel.</desc>
-        <defs>
-          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b6862"/></marker>
-        </defs>
-        <g font-size="12" fill="#6b6862">
-          <text x="10" y="22" font-weight="700" letter-spacing=".06em">DADOS</text>
-          <text x="232" y="22" font-weight="700" letter-spacing=".06em">API FASTAPI (MEU CÓDIGO)</text>
-          <text x="660" y="22" font-weight="700" letter-spacing=".06em">SAÍDA</text>
-        </g>
-        <!-- data -->
-        <g font-size="13">
-          <rect x="10" y="40" width="180" height="58" rx="10" fill="#f6f5f2" stroke="#e4e1da"/>
-          <text x="22" y="64" fill="#1c1b1a" font-weight="600">Cadastro de endereços</text><text x="22" y="84" fill="#6b6862" font-size="12">IBGE (CNEFE), por tipo</text>
-          <rect x="10" y="112" width="180" height="58" rx="10" fill="#f6f5f2" stroke="#e4e1da"/>
-          <text x="22" y="136" fill="#1c1b1a" font-weight="600">Setores censitários</text><text x="22" y="156" fill="#6b6862" font-size="12">renda e moradores (IBGE)</text>
-          <rect x="10" y="184" width="180" height="58" rx="10" fill="#f6f5f2" stroke="#e4e1da"/>
-          <text x="22" y="208" fill="#1c1b1a" font-weight="600">Formulário da operação</text><text x="22" y="228" fill="#6b6862" font-size="12">na plataforma de rastreamento</text>
-        </g>
-        <!-- api box -->
-        <rect x="222" y="34" width="410" height="250" rx="14" fill="#ede9fe" stroke="#c4b5fd"/>
-        <g font-size="13">
-          <rect x="238" y="50" width="180" height="56" rx="10" fill="#fff" stroke="#c4b5fd"/>
-          <text x="250" y="73" fill="#1c1b1a" font-weight="600">1. Estimativa de resíduos</text><text x="250" y="92" fill="#6b6862" font-size="12">kg e litros por endereço</text>
-          <rect x="436" y="50" width="180" height="56" rx="10" fill="#fff" stroke="#c4b5fd"/>
-          <text x="448" y="73" fill="#1c1b1a" font-weight="600">2. Ordem ótima</text><text x="448" y="92" fill="#6b6862" font-size="12">VROOM (roteirização)</text>
-          <rect x="436" y="124" width="180" height="56" rx="10" fill="#fff" stroke="#c4b5fd"/>
-          <text x="448" y="147" fill="#1c1b1a" font-weight="600">3. Divisão em rotas</text><text x="448" y="166" fill="#6b6862" font-size="12">capacidade + jornada</text>
-          <rect x="238" y="124" width="180" height="56" rx="10" fill="#fff" stroke="#c4b5fd"/>
-          <text x="250" y="147" fill="#1c1b1a" font-weight="600">4. Traçado nas ruas</text><text x="250" y="166" fill="#6b6862" font-size="12">OpenRouteService</text>
-          <rect x="238" y="198" width="378" height="70" rx="10" fill="#fff" stroke="#c4b5fd"/>
-          <text x="250" y="222" fill="#1c1b1a" font-weight="600">5. Cenários de frota</text><text x="250" y="242" fill="#6b6862" font-size="12">repete 1 a 4 para cada frota e ranqueia por custo:</text><text x="250" y="259" fill="#6b6862" font-size="12">OPEX mensal + CAPEX amortizado em 5 anos</text>
-        </g>
-        <!-- outputs -->
-        <g font-size="13">
-          <rect x="660" y="76" width="150" height="70" rx="10" fill="#dcfce7" stroke="#86efac"/>
-          <text x="672" y="100" fill="#14532d" font-weight="600">Programação</text><text x="672" y="118" fill="#14532d" font-size="12">rotas no rastreador</text><text x="672" y="134" fill="#14532d" font-size="12">de cada caminhão</text>
-          <rect x="660" y="166" width="150" height="58" rx="10" fill="#dcfce7" stroke="#86efac"/>
-          <text x="672" y="190" fill="#14532d" font-weight="600">Relatório Excel</text><text x="672" y="208" fill="#14532d" font-size="12">rotas, cargas, custos</text>
-        </g>
-        <g stroke="#6b6862" stroke-width="1.5" fill="none" marker-end="url(#ah)">
-          <path d="M190 69 H236"/><path d="M190 141 C214 141, 214 90, 236 86"/><path d="M190 213 C212 213, 216 238, 236 236"/>
-          <path d="M418 78 H434"/><path d="M526 106 V122"/><path d="M436 152 H420"/><path d="M328 180 V196"/>
-          <path d="M632 200 C646 200, 646 120, 658 115"/><path d="M632 220 C646 220, 648 196, 658 195"/>
-        </g>
-      </svg>
-      <figcaption>Fluxo de dados da API. VROOM e OpenRouteService rodam em containers Docker que coloquei em uma instância AWS EC2, sem depender de APIs pagas.</figcaption>
+      <svg class="diag-wide" viewBox="0 0 940 404" role="img" aria-labelledby="dw-t dw-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><title id="dw-t">Arquitetura do sistema de roteirização</title><desc id="dw-d">O formulário da plataforma de rastreamento aciona a API. A API estima os resíduos com dados do IBGE, ordena as paradas com o VROOM, divide em rotas por capacidade e jornada e traça as ruas com o OpenRouteService, repetindo para cada cenário de frota. Depois ranqueia os cenários por custo e publica as rotas nos caminhões, além de gerar um relatório Excel. VROOM e OpenRouteService rodam em containers Docker na AWS.</desc><defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b6862"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker></defs><rect x="132" y="100" width="668" height="168" rx="16" fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="6 5"/><text x="796" y="120" text-anchor="end" font-size="12" font-weight="700" fill="#6d28d9" letter-spacing=".04em">API FASTAPI · MEU CÓDIGO</text><rect x="140" y="142" width="520" height="100" rx="12" fill="#ede9fe"/><text x="222" y="133" font-size="12" fill="#6d28d9" font-weight="600">↻ etapas 1 a 4 se repetem para cada cenário de frota</text><rect x="146" y="18" width="244" height="56" rx="10" fill="#f6f5f2" stroke="#d6d3cc" stroke-width="1.5"/><text x="158" y="42" font-size="13" font-weight="700" fill="#1c1b1a">Dados públicos do IBGE</text><text x="158" y="62" font-size="11.5" fill="#6b6862">endereços (CNEFE) + setores do Censo</text><path d="M202 74 V140" stroke="#6b6862" stroke-width="1.5" fill="none" marker-end="url(#a1)"/><rect x="14" y="150" width="112" height="84" rx="10" fill="#f6f5f2" stroke="#d6d3cc" stroke-width="1.5"/><text x="26" y="174" font-size="13" font-weight="700" fill="#1c1b1a">Formulário</text><text x="26" y="194" font-size="11.5" fill="#6b6862">preenchido na</text><text x="26" y="209" font-size="11.5" fill="#6b6862">plataforma de</text><text x="26" y="224" font-size="11.5" fill="#6b6862">rastreamento</text><rect x="146" y="150" width="112" height="84" rx="10" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/><circle cx="164" cy="169" r="10" fill="#6d28d9"/><text x="164" y="173" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text><text x="180" y="174" font-size="13" font-weight="700" fill="#1c1b1a">Resíduos</text><text x="158" y="194" font-size="11.5" fill="#6b6862">kg e litros</text><text x="158" y="209" font-size="11.5" fill="#6b6862">por endereço</text><rect x="278" y="150" width="112" height="84" rx="10" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/><circle cx="296" cy="169" r="10" fill="#6d28d9"/><text x="296" y="173" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">2</text><text x="312" y="174" font-size="13" font-weight="700" fill="#1c1b1a">Ordem</text><text x="290" y="194" font-size="11.5" fill="#6b6862">melhor sequência</text><text x="290" y="209" font-size="11.5" fill="#6b6862">de visitas</text><rect x="410" y="150" width="112" height="84" rx="10" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/><circle cx="428" cy="169" r="10" fill="#6d28d9"/><text x="428" y="173" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">3</text><text x="444" y="174" font-size="13" font-weight="700" fill="#1c1b1a">Rotas</text><text x="422" y="194" font-size="11.5" fill="#6b6862">limite de carga</text><text x="422" y="209" font-size="11.5" fill="#6b6862">e de jornada</text><rect x="542" y="150" width="112" height="84" rx="10" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/><circle cx="560" cy="169" r="10" fill="#6d28d9"/><text x="560" y="173" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">4</text><text x="576" y="174" font-size="13" font-weight="700" fill="#1c1b1a">Traçado</text><text x="554" y="194" font-size="11.5" fill="#6b6862">ruas reais e</text><text x="554" y="209" font-size="11.5" fill="#6b6862">distância</text><rect x="674" y="150" width="112" height="84" rx="10" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/><circle cx="692" cy="169" r="10" fill="#6d28d9"/><text x="692" y="173" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">5</text><text x="708" y="174" font-size="13" font-weight="700" fill="#1c1b1a">Cenários</text><text x="686" y="194" font-size="11.5" fill="#6b6862">custo mensal +</text><text x="686" y="209" font-size="11.5" fill="#6b6862">investimento</text><rect x="806" y="150" width="112" height="84" rx="10" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/><text x="818" y="174" font-size="13" font-weight="700" fill="#14532d">Publicação</text><text x="818" y="194" font-size="11.5" fill="#166534">rotas programadas</text><text x="818" y="209" font-size="11.5" fill="#166534">nos caminhões</text><rect x="806" y="262" width="112" height="52" rx="10" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/><text x="818" y="286" font-size="13" font-weight="700" fill="#14532d">Relatório Excel</text><text x="818" y="306" font-size="11.5" fill="#166534">rotas e custos</text><path d="M128 192.0 H142" stroke="#6b6862" stroke-width="1.5" fill="none" marker-end="url(#a1)"/><path d="M260 192.0 H274" stroke="#6b6862" stroke-width="1.5" fill="none" marker-end="url(#a1)"/><path d="M392 192.0 H406" stroke="#6b6862" stroke-width="1.5" fill="none" marker-end="url(#a1)"/><path d="M524 192.0 H538" stroke="#6b6862" stroke-width="1.5" fill="none" marker-end="url(#a1)"/><path d="M656 192.0 H670" stroke="#6b6862" stroke-width="1.5" fill="none" marker-end="url(#a1)"/><path d="M788 192.0 H802" stroke="#6b6862" stroke-width="1.5" fill="none" marker-end="url(#a1)"/><path d="M730.0 236 V246 Q730.0 288 802 288" stroke="#6b6862" stroke-width="1.5" fill="none" marker-end="url(#a1)"/><rect x="254" y="292" width="424" height="100" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/><text x="268" y="312" font-size="12" font-weight="700" fill="#1d4ed8" letter-spacing=".04em">CONTAINERS DOCKER · AWS EC2</text><rect x="270" y="324" width="128" height="56" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/><text x="282" y="348" font-size="13" font-weight="700" fill="#1e3a8a">VROOM</text><text x="282" y="368" font-size="11.5" fill="#475569">otimizador de rotas</text><rect x="534" y="324" width="128" height="56" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/><text x="546" y="348" font-size="13" font-weight="700" fill="#1e3a8a">OpenRouteService</text><text x="546" y="368" font-size="11.5" fill="#475569">mapa e ruas (OSM)</text><path d="M334.0 246 V322" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 4" fill="none" marker-start="url(#a2)" marker-end="url(#a2)"/><path d="M598.0 246 V322" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 4" fill="none" marker-start="url(#a2)" marker-end="url(#a2)"/></svg>
+      <svg class="diag-tall" viewBox="0 0 360 662" role="img" aria-labelledby="dt-t dt-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><title id="dt-t">Arquitetura do sistema de roteirização</title><desc id="dt-d">Versão vertical do mesmo fluxo: formulário, estimativa de resíduos, ordem com VROOM, divisão em rotas, traçado com OpenRouteService, cenários e publicação.</desc><defs><marker id="b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b6862"/></marker></defs><rect x="20" y="118" width="320" height="354" rx="12" fill="#ede9fe"/><rect x="30" y="20" width="300" height="76" rx="10" fill="#f6f5f2" stroke="#d6d3cc" stroke-width="1.5"/><text x="42" y="44" font-size="13" font-weight="700" fill="#1c1b1a">Dados do IBGE + Formulário</text><text x="42" y="64" font-size="11.5" fill="#6b6862">endereços, setores do Censo e</text><text x="42" y="79" font-size="11.5" fill="#6b6862">parâmetros da operação</text><path d="M180.0 98 V122" stroke="#6b6862" stroke-width="1.5" fill="none" marker-end="url(#b1)"/><rect x="30" y="126" width="300" height="62" rx="10" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/><circle cx="48" cy="145" r="10" fill="#6d28d9"/><text x="48" y="149" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text><text x="64" y="150" font-size="13" font-weight="700" fill="#1c1b1a">Resíduos</text><text x="42" y="170" font-size="11.5" fill="#6b6862">kg e litros por endereço</text><path d="M180.0 190 V214" stroke="#6b6862" stroke-width="1.5" fill="none" marker-end="url(#b1)"/><rect x="30" y="218" width="300" height="62" rx="10" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/><circle cx="48" cy="237" r="10" fill="#6d28d9"/><text x="48" y="241" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">2</text><text x="64" y="242" font-size="13" font-weight="700" fill="#1c1b1a">Ordem</text><text x="42" y="262" font-size="11.5" fill="#6b6862">sequência ótima · VROOM (Docker/AWS)</text><path d="M180.0 282 V306" stroke="#6b6862" stroke-width="1.5" fill="none" marker-end="url(#b1)"/><rect x="30" y="310" width="300" height="62" rx="10" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/><circle cx="48" cy="329" r="10" fill="#6d28d9"/><text x="48" y="333" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">3</text><text x="64" y="334" font-size="13" font-weight="700" fill="#1c1b1a">Rotas</text><text x="42" y="354" font-size="11.5" fill="#6b6862">limite de carga e de jornada</text><path d="M180.0 374 V398" stroke="#6b6862" stroke-width="1.5" fill="none" marker-end="url(#b1)"/><rect x="30" y="402" width="300" height="62" rx="10" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/><circle cx="48" cy="421" r="10" fill="#6d28d9"/><text x="48" y="425" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">4</text><text x="64" y="426" font-size="13" font-weight="700" fill="#1c1b1a">Traçado</text><text x="42" y="446" font-size="11.5" fill="#6b6862">ruas reais · OpenRouteService</text><path d="M180.0 466 V490" stroke="#6b6862" stroke-width="1.5" fill="none" marker-end="url(#b1)"/><rect x="30" y="494" width="300" height="62" rx="10" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/><circle cx="48" cy="513" r="10" fill="#6d28d9"/><text x="48" y="517" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">5</text><text x="64" y="518" font-size="13" font-weight="700" fill="#1c1b1a">Cenários</text><text x="42" y="538" font-size="11.5" fill="#6b6862">custo mensal + investimento</text><path d="M180.0 558 V582" stroke="#6b6862" stroke-width="1.5" fill="none" marker-end="url(#b1)"/><rect x="30" y="586" width="300" height="62" rx="10" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/><text x="42" y="610" font-size="13" font-weight="700" fill="#14532d">Publicação + Relatório Excel</text><text x="42" y="630" font-size="11.5" fill="#166534">rotas programadas nos caminhões</text><text x="30" y="490" font-size="11" fill="#6d28d9" font-weight="600">↻ repete 1–4 por frota</text></svg>
+      <figcaption>Fluxo de dados da API. O VROOM e o OpenRouteService rodam em containers Docker que coloquei em uma instância AWS EC2, sem depender de APIs pagas.</figcaption>
     </figure>
   </div>
 
@@ -160,6 +127,57 @@
       <p>Coloquei os dois motores de roteamento, VROOM e OpenRouteService, em containers Docker e fiz o deploy em uma instância AWS EC2. Assim, o cálculo de rotas roda em servidor próprio, sem depender de APIs pagas nem de limites de uso de terceiros.</p>
     </div></div>
   </div>
+
+  <h2>Trechos do código</h2>
+  <p>Versões simplificadas e reescritas das partes principais, para mostrar a lógica. O código original é privado.</p>
+  <details><summary><span>Lixo por endereço<small>cruzamento espacial com o Censo</small></span></summary><pre><code><span class="k">def</span> estimar_residuo(ponto, setores, fracao):
+    p = Point(ponto.lon, ponto.lat)
+    setor = setores[setores.contains(p)]             <span class="c"># ponto dentro do setor</span>
+    <span class="k">if</span> setor.empty:                                  <span class="c"># endereço na borda do mapa?</span>
+        setor = setores.loc[[setores.distance(p).idxmin()]]  <span class="c"># usa o mais próximo</span>
+    renda, moradores = setor.iloc[0][[<span class="s">&quot;RENDA_MEDIA&quot;</span>, <span class="s">&quot;MEDIA_MORADORES&quot;</span>]]
+    faixa = faixa_de_renda(renda)                    <span class="c"># kg/pessoa/dia e % de cada fração</span>
+    peso_kg = faixa.kg_dia * moradores * faixa.pct[fracao] / 100
+    <span class="k">return</span> peso_kg, peso_kg / DENSIDADE[fracao]      <span class="c"># kg e litros</span></code></pre><p class="why">Uso a renda do setor censitário como indicador do consumo e, portanto, do lixo gerado. Endereços que caem fora de todos os polígonos (erros de coordenada) não são descartados: vão para o setor mais próximo.</p></details>
+  <details><summary><span>Juntar paradas próximas<small>menos paradas, mesma cobertura</small></span></summary><pre><code><span class="k">def</span> agrupar_paradas(pontos, raio_m=80):
+    paradas, i = [], 0
+    <span class="k">while</span> i &lt; len(pontos):
+        j = i + 1                                    <span class="c"># pontos já estão na ordem do VROOM</span>
+        <span class="k">while</span> j &lt; len(pontos) <span class="k">and</span> distancia_m(pontos[i], pontos[j]) &lt;= raio_m:
+            j += 1
+        grupo = pontos[i:j]
+        paradas.append(Parada(centro=centroide(grupo),
+                              peso=sum(p.peso <span class="k">for</span> p <span class="k">in</span> grupo),
+                              volume=sum(p.volume <span class="k">for</span> p <span class="k">in</span> grupo)))
+        i = j
+    <span class="k">return</span> paradas</code></pre><p class="why">Na prática o caminhão para uma vez e os coletores atendem várias casas a pé. Agrupar pontos consecutivos a até 80 m deixa o tempo estimado mais realista e reduz o número de pontos enviados ao traçado.</p></details>
+  <details><summary><span>Dividir em rotas<small>respeitando carga, volume e jornada</small></span></summary><pre><code><span class="k">def</span> dividir_em_rotas(paradas, caminhao, jornada_min, min_por_parada):
+    cap_kg = caminhao.toneladas * 1000
+    cap_l = caminhao.litros * caminhao.compactacao   <span class="c"># volume depois de compactar</span>
+    rotas, atual = [], Rota(inicio=GARAGEM)
+    <span class="k">for</span> p <span class="k">in</span> paradas:                                <span class="c"># segue a ordem otimizada</span>
+        tempo = (atual.tempo + viagem(atual.ultimo, p) + min_por_parada
+                 + viagem(p, TRANSBORDO))            <span class="c"># precisa dar tempo de descarregar</span>
+        estourou = (tempo &gt; jornada_min
+                    <span class="k">or</span> atual.peso + p.peso &gt; cap_kg
+                    <span class="k">or</span> atual.volume + p.volume &gt; cap_l)
+        <span class="k">if</span> estourou <span class="k">and</span> atual.paradas:
+            rotas.append(atual)                      <span class="c"># fecha a rota e começa outra</span>
+            atual = Rota(inicio=GARAGEM)
+        atual.adicionar(p, min_por_parada)
+    <span class="k">return</span> rotas + [atual]</code></pre><p class="why">Algoritmo guloso: em vez de resolver um problema de otimização gigante, aproveito a ordem que o VROOM já otimizou e corto a sequência sempre que a próxima parada estouraria algum limite. É rápido, previsível e fácil de explicar para quem opera.</p></details>
+  <details><summary><span>Traçado em blocos<small>contornando o limite de 50 pontos</small></span></summary><pre><code><span class="k">def</span> blocos_sobrepostos(pontos, tamanho=50):
+    blocos, i = [], 0
+    <span class="k">while</span> <span class="k">True</span>:
+        blocos.append(pontos[i:i + tamanho])
+        <span class="k">if</span> i + tamanho &gt;= len(pontos):
+            <span class="k">return</span> blocos
+        i += tamanho - 1      <span class="c"># o próximo bloco começa no último ponto deste</span></code></pre><p class="why">O OpenRouteService aceita no máximo 50 pontos por pedido. Com blocos que compartilham um ponto, as geometrias se encaixam e a rota final fica contínua. Se o serviço falhar, a distância cai para uma estimativa em linha reta em vez de interromper o cálculo.</p></details>
+  <details><summary><span>Escolher o melhor cenário<small>custo mensal + investimento</small></span></summary><pre><code><span class="k">def</span> cenarios_recomendados(cenarios):
+    <span class="k">def</span> custo(c):
+        <span class="k">return</span> c.custo_mensal + c.investimento / 60  <span class="c"># compra amortizada em 5 anos</span>
+    menor = min(custo(c) <span class="k">for</span> c <span class="k">in</span> cenarios)
+    <span class="k">return</span> [c <span class="k">for</span> c <span class="k">in</span> cenarios <span class="k">if</span> custo(c) == menor]</code></pre><p class="why">Comparar só o custo mensal favoreceria sempre comprar mais caminhões, e comparar só o investimento favoreceria frotas pequenas e caras de operar. Amortizar a compra em 60 meses coloca as duas coisas na mesma régua.</p></details>
 
   <h2>Tecnologias e decisões</h2>
   <div class="grid2">
