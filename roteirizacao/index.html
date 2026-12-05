@@ -47,16 +47,6 @@
   .note { font-size: 14px; color: var(--muted); background: var(--card); border: 1px dashed var(--line); border-radius: 10px; padding: 14px 16px; }
   .diag-tall { display: none !important; }
   @media (max-width: 640px) { .diag-wide { display: none !important; } .diag-tall { display: block !important; max-width: 380px; margin: 0 auto; } }
-  details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
-  summary { cursor: pointer; padding: 14px 18px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; color: var(--accent); font-weight: 700; }
-  details[open] summary::after { content: "−"; }
-  summary small { display: block; font-weight: 400; color: var(--muted); font-size: 14px; }
-  details pre { margin: 0; padding: 18px; background: #1c1b1a; color: #ece9e2; font: 13.5px/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; overflow-x: auto; }
-  details pre code { background: none; padding: 0; color: inherit; font: inherit; border-radius: 0; }
-  details pre .c { color: #a8a29e; } details pre .k { color: #c4b5fd; } details pre .s { color: #86efac; }
-  details .why { padding: 12px 18px 16px; font-size: 14.5px; color: var(--muted); margin: 0; }
   .scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   ol.legend { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; font-size: 14.5px; color: var(--muted); }
   @media (max-width: 720px) { ol.legend { grid-template-columns: 1fr; } }
@@ -130,7 +120,7 @@
     </div></div>
     <div class="step"><div class="num">5</div><div>
       <h3>Comparação de cenários de frota</h3>
-      <p>O mesmo processo roda para cada opção de frota. Cada cenário recebe um custo mensal (equipe, motorista e custo por km) e o investimento nos veículos. Para comparar, o sistema usa <code>custo mensal + investimento ÷ 60</code>, amortizando a compra em 5 anos, e destaca o cenário recomendado.</p>
+      <p>O mesmo processo roda para cada opção de frota. Cada cenário recebe um custo mensal (equipe, motorista e custo por km) e o investimento nos veículos. Para comparar, o sistema soma ao custo mensal o investimento dividido por 60, amortizando a compra em 5 anos, e destaca o cenário recomendado.</p>
     </div></div>
     <div class="step"><div class="num">6</div><div>
       <h3>Integração com a plataforma de rastreamento</h3>
@@ -141,57 +131,6 @@
       <p>Coloquei os dois motores de roteamento, VROOM e OpenRouteService, em containers Docker e fiz o deploy em uma instância AWS EC2. Assim, o cálculo de rotas roda em servidor próprio, sem depender de APIs pagas nem de limites de uso de terceiros.</p>
     </div></div>
   </div>
-
-  <h2>Trechos do código</h2>
-  <p>Versões simplificadas e reescritas das partes principais, para mostrar a lógica. O código original é privado.</p>
-  <details><summary><span>Lixo por endereço<small>cruzamento espacial com o Censo</small></span></summary><pre><code><span class="k">def</span> estimar_residuo(ponto, setores, fracao):
-    p = Point(ponto.lon, ponto.lat)
-    setor = setores[setores.contains(p)]             <span class="c"># ponto dentro do setor</span>
-    <span class="k">if</span> setor.empty:                                  <span class="c"># endereço na borda do mapa?</span>
-        setor = setores.loc[[setores.distance(p).idxmin()]]  <span class="c"># usa o mais próximo</span>
-    renda, moradores = setor.iloc[0][[<span class="s">&quot;RENDA_MEDIA&quot;</span>, <span class="s">&quot;MEDIA_MORADORES&quot;</span>]]
-    faixa = faixa_de_renda(renda)                    <span class="c"># kg/pessoa/dia e % de cada fração</span>
-    peso_kg = faixa.kg_dia * moradores * faixa.pct[fracao] / 100
-    <span class="k">return</span> peso_kg, peso_kg / DENSIDADE[fracao]      <span class="c"># kg e litros</span></code></pre><p class="why">Uso a renda do setor censitário como indicador do consumo e, portanto, do lixo gerado. Endereços que caem fora de todos os polígonos (erros de coordenada) não são descartados: vão para o setor mais próximo.</p></details>
-  <details><summary><span>Juntar paradas próximas<small>menos paradas, mesma cobertura</small></span></summary><pre><code><span class="k">def</span> agrupar_paradas(pontos, raio_m=80):
-    paradas, i = [], 0
-    <span class="k">while</span> i &lt; len(pontos):
-        j = i + 1                                    <span class="c"># pontos já estão na ordem do VROOM</span>
-        <span class="k">while</span> j &lt; len(pontos) <span class="k">and</span> distancia_m(pontos[i], pontos[j]) &lt;= raio_m:
-            j += 1
-        grupo = pontos[i:j]
-        paradas.append(Parada(centro=centroide(grupo),
-                              peso=sum(p.peso <span class="k">for</span> p <span class="k">in</span> grupo),
-                              volume=sum(p.volume <span class="k">for</span> p <span class="k">in</span> grupo)))
-        i = j
-    <span class="k">return</span> paradas</code></pre><p class="why">Na prática o caminhão para uma vez e os coletores atendem várias casas a pé. Agrupar pontos consecutivos a até 80 m deixa o tempo estimado mais realista e reduz o número de pontos enviados ao traçado.</p></details>
-  <details><summary><span>Dividir em rotas<small>respeitando carga, volume e jornada</small></span></summary><pre><code><span class="k">def</span> dividir_em_rotas(paradas, caminhao, jornada_min, min_por_parada):
-    cap_kg = caminhao.toneladas * 1000
-    cap_l = caminhao.litros * caminhao.compactacao   <span class="c"># volume depois de compactar</span>
-    rotas, atual = [], Rota(inicio=GARAGEM)
-    <span class="k">for</span> p <span class="k">in</span> paradas:                                <span class="c"># segue a ordem otimizada</span>
-        tempo = (atual.tempo + viagem(atual.ultimo, p) + min_por_parada
-                 + viagem(p, TRANSBORDO))            <span class="c"># precisa dar tempo de descarregar</span>
-        estourou = (tempo &gt; jornada_min
-                    <span class="k">or</span> atual.peso + p.peso &gt; cap_kg
-                    <span class="k">or</span> atual.volume + p.volume &gt; cap_l)
-        <span class="k">if</span> estourou <span class="k">and</span> atual.paradas:
-            rotas.append(atual)                      <span class="c"># fecha a rota e começa outra</span>
-            atual = Rota(inicio=GARAGEM)
-        atual.adicionar(p, min_por_parada)
-    <span class="k">return</span> rotas + [atual]</code></pre><p class="why">Algoritmo guloso: em vez de resolver um problema de otimização gigante, aproveito a ordem que o VROOM já otimizou e corto a sequência sempre que a próxima parada estouraria algum limite. É rápido, previsível e fácil de explicar para quem opera.</p></details>
-  <details><summary><span>Traçado em blocos<small>contornando o limite de 50 pontos</small></span></summary><pre><code><span class="k">def</span> blocos_sobrepostos(pontos, tamanho=50):
-    blocos, i = [], 0
-    <span class="k">while</span> <span class="k">True</span>:
-        blocos.append(pontos[i:i + tamanho])
-        <span class="k">if</span> i + tamanho &gt;= len(pontos):
-            <span class="k">return</span> blocos
-        i += tamanho - 1      <span class="c"># o próximo bloco começa no último ponto deste</span></code></pre><p class="why">O OpenRouteService aceita no máximo 50 pontos por pedido. Com blocos que compartilham um ponto, as geometrias se encaixam e a rota final fica contínua. Se o serviço falhar, a distância cai para uma estimativa em linha reta em vez de interromper o cálculo.</p></details>
-  <details><summary><span>Escolher o melhor cenário<small>custo mensal + investimento</small></span></summary><pre><code><span class="k">def</span> cenarios_recomendados(cenarios):
-    <span class="k">def</span> custo(c):
-        <span class="k">return</span> c.custo_mensal + c.investimento / 60  <span class="c"># compra amortizada em 5 anos</span>
-    menor = min(custo(c) <span class="k">for</span> c <span class="k">in</span> cenarios)
-    <span class="k">return</span> [c <span class="k">for</span> c <span class="k">in</span> cenarios <span class="k">if</span> custo(c) == menor]</code></pre><p class="why">Comparar só o custo mensal favoreceria sempre comprar mais caminhões, e comparar só o investimento favoreceria frotas pequenas e caras de operar. Amortizar a compra em 60 meses coloca as duas coisas na mesma régua.</p></details>
 
   <h2>Tecnologias e decisões</h2>
   <div class="grid2">
