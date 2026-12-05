@@ -49,6 +49,7 @@
   .grid h3 { font-size: 18px; }
   .grid p { font-size: 15px; }
   .thumb { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; background: var(--bg); border-bottom: 1px solid var(--line); display: block; }
+  .thumb.contain { object-fit: contain; background: #cecece; padding: 10px 18px; }
   .thumb.placeholder { display: grid; place-items: center; color: var(--accent); }
   .about { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
   @media (max-width: 760px) { .about { grid-template-columns: 1fr; } }
@@ -92,7 +93,7 @@
   <h2>Outros projetos</h2>
   <div class="grid">
     <article class="card">
-      <img class="thumb" src="https://raw.githubusercontent.com/iasmiin/blender-data-generation-tool/main/docs/images/sample_output_grid.png" alt="Imagens sintéticas de um parafuso renderizadas de vários ângulos">
+      <img class="thumb contain" src="https://raw.githubusercontent.com/iasmiin/blender-data-generation-tool/main/docs/images/sample_output_grid.png" alt="Imagens sintéticas de um parafuso renderizadas de vários ângulos">
       <div class="body">
         <span class="tag">Deep Learning · TCC</span>
         <h3>Dados sintéticos para visão computacional</h3>
@@ -102,12 +103,7 @@
       </div>
     </article>
     <article class="card">
-      <div class="thumb placeholder" aria-hidden="true">
-        <svg width="96" height="64" viewBox="0 0 96 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M10 52 C 24 52, 22 30, 38 30 S 52 12, 66 14 S 82 34, 86 12" stroke-dasharray="5 6"/>
-          <circle cx="10" cy="52" r="5" fill="currentColor"/><circle cx="38" cy="30" r="4"/><circle cx="66" cy="14" r="4"/><circle cx="86" cy="12" r="5" fill="currentColor"/>
-        </svg>
-      </div>
+      <img class="thumb" src="img/roteirizacao.png" alt="Mapa de um bairro com três rotas de coleta, em azul, rosa e laranja, passando pelas ruas">
       <div class="body">
         <span class="tag">Otimização · Projeto profissional</span>
         <h3>Roteirização de coleta de resíduos</h3>
