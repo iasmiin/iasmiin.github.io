@@ -35,7 +35,6 @@
   h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 52px 0 14px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
   h2::before { content: ""; width: 18px; height: 3px; border-radius: 2px; background: var(--pink); }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
-  .featured + .featured { margin-top: 18px; }
   .featured { border-top: 3px solid var(--pink); display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; }
   @media (max-width: 760px) { .featured { grid-template-columns: 1fr; } }
   .tag { display: inline-block; font-size: 12px; font-weight: 600; color: var(--pink-ink); background: var(--pink-soft); padding: 2px 9px; border-radius: 99px; margin-bottom: 10px; }
@@ -79,7 +78,7 @@
     </div>
   </header>
 
-  <h2>Projetos em destaque</h2>
+  <h2>Projeto em destaque</h2>
   <article class="card featured">
     <div>
       <span class="tag">Machine Learning</span>
@@ -96,24 +95,6 @@
       <div class="kpi"><b>0,90</b><span>R² na venda</span></div>
       <div class="kpi"><b>−22%</b><span>de erro vs. preço do m² do bairro</span></div>
       <div class="kpi"><b>13 mil</b><span>anúncios reais, 96 bairros</span></div>
-    </div>
-  </article>
-  <article class="card featured">
-    <div>
-      <span class="tag">LLM</span>
-      <h3>Busca de apartamentos em linguagem natural</h3>
-      <p>Sistema que interpreta buscas em linguagem coloquial, como “2 dorms em Moema até 4k com vaga”, e as converte em filtros estruturados com um LLM. O foco do projeto é a avaliação: um conjunto de <strong>50 buscas com resposta conhecida</strong>, usado para comparar três configurações de modelo por acerto, tempo e custo. Os resultados se conectam ao modelo de preço, que aponta os anúncios abaixo do mercado.</p>
-      <div class="chips"><span>Claude API</span><span>Structured outputs</span><span>Avaliação de LLM</span><span>Prompt caching</span><span>Python</span></div>
-      <div class="actions">
-        <a class="btn primary" href="https://iasmiin.github.io/preco-justo-sp/busca/">Ver demo e avaliação</a>
-        <a class="btn" href="https://github.com/iasmiin/preco-justo-sp/tree/main/busca">Código</a>
-      </div>
-    </div>
-    <div class="kpis" aria-label="Resultados da avaliação com 50 buscas">
-      <div class="kpi"><b>100%</b><span>das buscas certas no modelo escolhido</span></div>
-      <div class="kpi"><b>88%</b><span>no modelo menor, que erra geografia</span></div>
-      <div class="kpi"><b>US$ 0,006</b><span>por busca, no modelo escolhido</span></div>
-      <div class="kpi"><b>3</b><span>configurações comparadas</span></div>
     </div>
   </article>
 
@@ -154,7 +135,7 @@
   <h2>Sobre</h2>
   <div class="card about">
     <div><h4>Formação</h4><p>Engenharia Mecatrônica pelo Instituto Federal de Santa Catarina (IFSC).</p></div>
-    <div><h4>Dados e IA</h4><p>Python, pandas, NumPy, scikit-learn, PyTorch, LLMs (Claude API).</p></div>
+    <div><h4>Dados e IA</h4><p>Python, pandas, NumPy, scikit-learn, PyTorch.</p></div>
     <div><h4>Backend e geo</h4><p>FastAPI, PostgreSQL/PostGIS, pgRouting, QGIS, Docker, AWS.</p></div>
   </div>
 
