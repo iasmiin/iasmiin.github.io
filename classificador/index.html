@@ -291,10 +291,10 @@ h2 .n,.bt .n,.grp .n{color:var(--pink);font-variant-numeric:tabular-nums;margin-
  <div class="wrap">
   <p class="back"><a href="../">← Voltar ao portfólio</a></p>
   <h1>Classificador de reclamações de compradores</h1>
-  <p class="lede">O plano do projeto, do dado bruto à conclusão. <b>Objetivo:</b> medir se um modelo pequeno, treinado com exemplos rotulados à mão, chega perto de um LLM, e quanto custa cada caminho.</p>
+  <p class="lede">O plano do projeto, do dado bruto à conclusão. <b>Objetivo:</b> medir se um modelo pequeno, treinado com poucos exemplos rotulados, chega perto de um LLM, e quanto custa cada caminho.</p>
   <ol class="route" aria-label="Etapas do projeto">
    <li class="atual"><h3>Dados</h3><p>Baixar e entender as avaliações reais da Olist.</p><span class="when">em andamento</span></li>
-   <li><h3>Rótulos</h3><p>Criar as categorias e rotular 400 avaliações à mão.</p></li>
+   <li><h3>Rótulos</h3><p>Criar as categorias e rotular 400 avaliações.</p></li>
    <li><h3>Modelos</h3><p>Treinar e testar três abordagens, da mais simples à mais avançada.</p></li>
    <li><h3>Conclusão</h3><p>Comparar, entender os erros e publicar os resultados.</p></li>
   </ol>
@@ -331,7 +331,7 @@ h2 .n,.bt .n,.grp .n{color:var(--pink);font-variant-numeric:tabular-nums;margin-
     <div><dt>Problema</dt><dd>Classificar automaticamente avaliações de compradores pelo tipo de problema: atraso, produto errado, defeito, entre outros.</dd></div>
     <div><dt>Pergunta central</dt><dd>Com quantos exemplos rotulados um modelo pequeno chega perto de um LLM, e quanto custa cada caminho.</dd></div>
     <div><dt>O que é comparado</dt><dd>TF-IDF + regressão logística, BERTimbau com fine-tuning e um LLM em zero-shot, todos no mesmo conjunto de teste.</dd></div>
-    <div><dt>Dados</dt><dd>Cerca de 40 mil avaliações públicas da Olist, em português; 400 delas rotuladas à mão.</dd></div>
+    <div><dt>Dados</dt><dd>Cerca de 40 mil avaliações públicas da Olist, em português; 400 delas rotuladas. O conjunto de teste é rotulado manualmente, para que a comparação com o LLM seja justa.</dd></div>
     <div><dt>Entregas</dt><dd>Código no GitHub, curva de aprendizado com 50, 100, 200 e 400 exemplos, tabela de acerto e custo por modelo e análise dos erros.</dd></div>
     <div><dt>Ferramentas</dt><dd>Python, pandas, scikit-learn, Hugging Face Transformers e Google Colab.</dd></div>
    </dl>
@@ -807,7 +807,7 @@ h2 .n,.bt .n,.grp .n{color:var(--pink);font-variant-numeric:tabular-nums;margin-
   ["Dados","Baixar e explorar os dados","Baixar o conjunto da Olist no Kaggle e abrir a tabela de avaliações no pandas. Ver quantas têm texto, como se distribuem as notas de 1 a 5 e ler umas 100 avaliações para sentir o tipo de reclamação.","pandas, exploração de dados","um notebook com gráficos e as primeiras impressões"],
   ["Rótulos","Opcional: agrupar as avaliações antes de rotular","Transformar as avaliações em números (TF-IDF serve), agrupar com k-means em uns 8 grupos e ler 10 exemplos de cada um. Os grupos mostram quais tipos de reclamação aparecem de verdade e ajudam a decidir as categorias. É o aprendizado não supervisionado a serviço do supervisionado.","aprendizado não supervisionado, k-means","uma lista de grupos com exemplos, que embasa as categorias"],
   ["Rótulos","Definir as categorias e as regras","Decidir as categorias finais e escrever um guia de rotulagem com regras para os casos difíceis: se reclama de atraso e de defeito, qual vale? Pode ter mais de uma?","definir um problema de classificação","guia de rotulagem (1 página)"],
-  ["Rótulos","Rotular 400 avaliações","Rotular numa planilha, seguindo o guia. Dica: priorize avaliações de nota baixa, onde estão as reclamações.","como dados rotulados são feitos de verdade","planilha com 400 avaliações rotuladas"],
+  ["Rótulos","Rotular 400 avaliações","Antes de rotular, separar as avaliações que formarão o teste. O teste é rotulado manualmente, sem ajuda de IA: como um dos modelos comparados é um LLM, um gabarito feito por IA favoreceria esse modelo. Os exemplos de treino são pré-rotulados com auxílio de IA e revisados seguindo o guia. A prioridade são as avaliações de nota baixa, onde estão as reclamações.","como dados rotulados são feitos de verdade, e por que o gabarito precisa ser independente","planilha com 400 avaliações rotuladas, com a origem de cada rótulo"],
   ["Rótulos","Conferir a consistência dos rótulos","Alguns dias depois, rotular de novo 30 avaliações sem olhar as respostas antigas e ver quantas bateram. Onde não bater, o guia precisa de uma regra mais clara.","consistência de rótulos","taxa de concordância, que entra no relatório"],
   ["Modelos","Separar treino e teste","Dividir os exemplos em 80% treino e 20% teste, mantendo a proporção de cada categoria nas duas partes. Salvar o teste e não mexer mais nele.","validação, vazamento de dados","arquivos treino.csv e teste.csv"],
   ["Modelos","Baseline: TF-IDF + regressão logística","Treinar o modelo mais simples com scikit-learn e medir acurácia, F1 por categoria e matriz de confusão. Essa é a nota que os outros precisam bater.","scikit-learn, métricas de classificação","a primeira tabela de resultados"],
