@@ -25,13 +25,13 @@
   :root {
     --bg: #f6f5f2; --card: #ffffff; --ink: #1c1b1a; --muted: #6b6862; --line: #e4e1da;
     --accent: #0277b6; --accent-soft: #e0f2fe;
-    --pink: #d9668c; --pink-ink: #d9668c; --pink-soft: #fbe8ef;
+    --pink: #d9668c; --pink-ink: #d9668c; --pink-soft: #fbe8ef; --pink-strong: #c2527a; --on-pink: #fff;
     color-scheme: light;
   }
   :root[data-theme="dark"] {
     --bg: #141517; --card: #1d1f22; --ink: #ececee; --muted: #a3a6ad; --line: #2e3136;
     --accent: #2a8fd0; --accent-soft: #10293a;
-    --pink: #ec86a8; --pink-ink: #f29bb8; --pink-soft: #3a1f2b;
+    --pink: #ec86a8; --pink-ink: #f29bb8; --pink-soft: #3a1f2b; --pink-strong: #ec86a8; --on-pink: #141517;
     color-scheme: dark;
   }
   .theme { position: fixed; top: 16px; right: 16px; z-index: 10; width: 44px; height: 44px; border-radius: 50%;
@@ -87,6 +87,31 @@
   @media (max-width: 760px) { .about { grid-template-columns: 1fr; } }
   .about h4 { margin: 0 0 6px; font-size: 15px; }
   .about p { margin: 0; font-size: 15px; color: var(--muted); }
+  .wip { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; border-style: dashed; }
+  @media (max-width: 760px) { .wip { grid-template-columns: 1fr; } }
+  .live { display: inline-flex; align-items: center; gap: 7px; }
+  .live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--pink); animation: pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .3; } }
+  @media (prefers-reduced-motion: reduce) { .live::before { animation: none; } }
+  .stages { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .stages li { display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; align-items: center; background: var(--bg); border-radius: 10px; padding: 10px 14px; font-size: 14.5px; }
+  .stages li::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line); box-sizing: border-box; }
+  .stages li.now { outline: 2px solid var(--pink); }
+  .stages li.now::before { border-color: var(--pink); background: var(--pink); }
+  .stages li em { font-style: normal; font-size: 12.5px; color: var(--muted); }
+  .stages li.now em { color: var(--pink-ink); font-weight: 600; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 36px 0 0; padding: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+  .filters button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border-radius: 99px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--ink); font: inherit; font-weight: 600; font-size: 14.5px; cursor: pointer; }
+  .filters button:hover { border-color: var(--pink); color: var(--pink-ink); }
+  .filters button:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+  .filters button[aria-pressed="true"] { background: var(--pink-strong); border-color: var(--pink-strong); color: var(--on-pink); }
+  .filters button small { font-size: 12px; font-weight: 700; min-width: 20px; padding: 1px 6px; border-radius: 99px; background: var(--card); color: var(--muted); text-align: center; }
+  .filters button[aria-pressed="true"] small { background: var(--on-pink); color: var(--pink-strong); }
+  .filters .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pink); animation: pulse 1.8s ease-in-out infinite; }
+  .filters button[aria-pressed="true"] .dot { background: var(--on-pink); }
+  @media (prefers-reduced-motion: reduce) { .filters .dot { animation: none; } }
+  [hidden] { display: none !important; }
   footer { margin-top: 56px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; }
 </style>
 </head>
@@ -106,10 +131,40 @@
     </div>
   </header>
 
-  <h2>Projeto em destaque</h2>
-  <article class="card featured">
+  <nav class="filters" aria-label="Filtrar projetos por tema">
+    <button type="button" data-f="todos" aria-pressed="true">Todos os projetos <small>5</small></button>
+    <button type="button" data-f="andamento" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Em andamento <small>1</small></button>
+    <button type="button" data-f="ml" aria-pressed="false">Machine Learning e IA <small>3</small></button>
+    <button type="button" data-f="otim" aria-pressed="false">Otimização e dados geoespaciais <small>1</small></button>
+    <button type="button" data-f="controle" aria-pressed="false">Controle e automação <small>1</small></button>
+  </nav>
+
+  <section class="grp">
+  <h2>Em andamento</h2>
+  <article class="card wip" data-cat="andamento ml">
     <div>
-      <span class="tag">Machine Learning</span>
+      <span class="tag live">Em construção</span>
+      <h3>Classificador de reclamações de compradores</h3>
+      <p>Classifica avaliações reais de e-commerce (dados públicos da Olist) pelo tipo de problema: atraso, produto errado, defeito… O projeto compara três abordagens no mesmo teste, de um modelo clássico a um LLM, para responder <strong>com quantos exemplos rotulados um modelo pequeno chega perto de um LLM</strong>, e quanto custa cada caminho.</p>
+      <div class="chips"><span>Python</span><span>scikit-learn</span><span>PyTorch</span><span>BERTimbau</span><span>LLM</span><span>Avaliação de modelos</span></div>
+      <div class="actions">
+        <a class="btn primary" href="classificador/">Ver o plano do projeto</a>
+      </div>
+    </div>
+    <ol class="stages" aria-label="Etapas do projeto">
+      <li class="now">Dados<em>em andamento</em></li>
+      <li>Rótulos<em>a fazer</em></li>
+      <li>Modelos<em>a fazer</em></li>
+      <li>Conclusão<em>a fazer</em></li>
+    </ol>
+  </article>
+  </section>
+
+  <section class="grp">
+  <h2>Projeto em destaque</h2>
+  <article class="card featured" data-cat="ml">
+    <div>
+      <span class="tag">Machine Learning e IA</span>
       <h3>Estimativa de preço de apartamentos em São Paulo</h3>
       <p>Modelo que estima o aluguel ou o preço de venda de um apartamento em São Paulo e diz se um anúncio está <strong>abaixo, dentro ou acima do mercado</strong>. Foi treinado com mais de 13 mil anúncios reais e comparado com a estimativa tradicional (preço do m² no bairro). Roda direto no navegador.</p>
       <div class="chips"><span>Python</span><span>scikit-learn</span><span>Gradient Boosting</span><span>pandas</span><span>JavaScript</span></div>
@@ -125,33 +180,35 @@
       <div class="kpi"><b>13 mil</b><span>anúncios reais, 96 bairros</span></div>
     </div>
   </article>
+  </section>
 
+  <section class="grp">
   <h2>Outros projetos</h2>
   <div class="grid">
-    <article class="card">
+    <article class="card" data-cat="ml">
       <img class="thumb contain" src="https://raw.githubusercontent.com/iasmiin/blender-data-generation-tool/main/docs/images/sample_output_grid.png" alt="Imagens sintéticas de um parafuso renderizadas de vários ângulos">
       <div class="body">
-        <span class="tag">Deep Learning · TCC</span>
+        <span class="tag">Machine Learning e IA · TCC</span>
         <h3>Dados sintéticos para visão computacional</h3>
         <p>Add-on em Python para o Blender que gera automaticamente datasets de imagens de peças mecânicas para treinar redes neurais, sem precisar fotografar e rotular cada peça.</p>
         <div class="chips"><span>Python</span><span>Blender API</span><span>Visão computacional</span></div>
         <div class="actions"><a class="btn" href="https://github.com/iasmiin/blender-data-generation-tool">Código</a></div>
       </div>
     </article>
-    <article class="card">
+    <article class="card" data-cat="otim">
       <img class="thumb" src="img/roteirizacao.jpg" alt="Mapa da demo com três rotas de coleta, em azul, rosa e laranja, pelas ruas do bairro Santa Paula">
       <div class="body">
-        <span class="tag">Otimização de rotas · Projeto profissional</span>
+        <span class="tag">Otimização e dados geoespaciais · Projeto profissional</span>
         <h3>Roteirização de coleta de resíduos</h3>
         <p>Backend e motor de roteirização que planeja a coleta de uma cidade: estima o lixo por endereço com dados do Censo (IBGE), compara frotas por custo e programa as rotas de cada caminhão.</p>
         <div class="chips"><span>FastAPI</span><span>GeoPandas</span><span>VROOM</span><span>OpenRouteService</span></div>
         <div class="actions"><a class="btn primary" href="https://iasmiin.github.io/roteirizacao-coleta-demo/">Ver demo</a><a class="btn" href="roteirizacao/">Estudo de caso</a></div>
       </div>
     </article>
-    <article class="card">
+    <article class="card" data-cat="controle">
       <img class="thumb" src="https://raw.githubusercontent.com/iasmiin/servopneumatic-position-control/main/docs/images/test_bench.png" alt="Bancada de testes servopneumática">
       <div class="body">
-        <span class="tag">Controle · Projeto em equipe</span>
+        <span class="tag">Controle e automação · Projeto em equipe</span>
         <h3>Controle de posição servopneumático</h3>
         <p>Identificação de sistema no MATLAB e projeto de controladores P, PI e PID para posicionar um cilindro pneumático, com supervisório em Elipse E3 e LabVIEW.</p>
         <div class="chips"><span>MATLAB</span><span>LabVIEW</span><span>Controle</span></div>
@@ -159,6 +216,7 @@
       </div>
     </article>
   </div>
+  </section>
 
   <h2>Sobre</h2>
   <div class="card about">
@@ -184,6 +242,21 @@
       try { localStorage.setItem("tema", novo); } catch (e) {}
       rotulo();
     });
+  })();
+</script>
+<script>
+  (function () {
+    var bts = document.querySelectorAll(".filters button");
+    function filtrar(f) {
+      bts.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.f === f ? "true" : "false"); });
+      document.querySelectorAll("[data-cat]").forEach(function (c) {
+        c.hidden = !(f === "todos" || c.dataset.cat.split(" ").indexOf(f) >= 0);
+      });
+      document.querySelectorAll("section.grp").forEach(function (sec) {
+        sec.hidden = !sec.querySelector("[data-cat]:not([hidden])");
+      });
+    }
+    bts.forEach(function (b) { b.addEventListener("click", function () { filtrar(b.dataset.f); }); });
   })();
 </script>
 </body>
