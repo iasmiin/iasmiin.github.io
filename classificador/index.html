@@ -13,8 +13,6 @@
 </script>
 <title>Classificador de reclamações de compradores · Iasmin Bordin</title>
 <meta name="description" content="Projeto em andamento: classificar reclamações de compradores comparando TF-IDF com regressão logística, BERTimbau com fine-tuning e um LLM zero-shot.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday study plan: calm, explanatory, friendly but precise
    IDEA a transit line map: the project is a route with four stations, the goal is the last stop
@@ -22,14 +20,14 @@
    COLOUR graphite #26282d first band, warm greys, white, signal pink #ff5c8a as the accent; white below (night #17181b)
    TYPE Hanken Grotesk 300 very large + Hanken Grotesk
    LAYOUT title across the top, route full width beneath; phone: route turns vertical */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17181b);--ink:light-dark(#1d1e22,#ececee);--soft:light-dark(#5e6068,#a7a9b0);--line:light-dark(#e3e3e6,#2e3036);--card:light-dark(#f4f4f5,#212227);--pink:light-dark(#c92a5e,#ff7aa2);--gray:light-dark(#6b6e76,#9a9ca3);--sea:#26282d}
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f2,#141517);--ink:light-dark(#1c1b1a,#ececee);--soft:light-dark(#6b6862,#a3a6ad);--line:light-dark(#e4e1da,#2e3136);--card:light-dark(#ffffff,#1d1f22);--pink:light-dark(#c2527a,#ec86a8);--gray:light-dark(#6b6e76,#9a9ca3);--sea:#26282d}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
-.wrap{max-width:1140px;margin:0 auto}
+.wrap{max-width:1000px;margin:0 auto}
 .hero{background:var(--sea);color:#fff}
 .hero h1{font-weight:300;font-size:clamp(34px,5.4vw,56px);line-height:1.05;letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance}
 .hero .lede{font-size:clamp(17px,2vw,20px);margin:0;color:#dcdde0}
@@ -67,9 +65,9 @@ p{margin:0 0 14px}
 .term p{font-size:16px}
 .ex{font-size:15px;background:var(--card);border-radius:10px;padding:10px 14px;margin:0 0 12px}
 .split{display:flex;height:46px;border-radius:10px;overflow:hidden;margin:10px 0 8px;font-size:15px;font-weight:600}
-.split div{display:flex;align-items:center;padding:0 14px;color:#fff;white-space:nowrap}
+.split div{display:flex;align-items:center;padding:0 10px;color:#fff;white-space:nowrap}
 .split .tr{width:80%;background:#5e6068}
-.split .te{width:20%;background:#c92a5e;justify-content:center}
+.split .te{width:20%;background:#c2527a;justify-content:center;text-align:center;line-height:1.15;font-size:13px;padding:0 4px}
 table{border-collapse:collapse;width:100%;font-size:16px}
 th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:14px;color:var(--soft);font-weight:600}
@@ -97,7 +95,7 @@ td:first-child{font-weight:600}
 .bar i{display:block;height:100%;width:0;background:var(--pink);transition:width .3s}
 .fig{position:relative;min-height:360px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
-svg text{font:14px "Hanken Grotesk",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg text{font:14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .cap{font-size:14px;color:var(--soft);margin-top:8px}
 .goal{background:var(--card)}
 .qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:18px}
@@ -302,7 +300,7 @@ nav.scroll{padding-right:76px}
     <h3>Treino e teste</h3>
     <p class="full">estudar com uma parte, fazer a prova com a outra</p>
     <p>Os exemplos rotulados são divididos em duas partes:</p>
-    <div class="split" aria-label="80% treino, 20% teste"><div class="tr">treino: 80%, o modelo aprende</div><div class="te">teste: 20%</div></div>
+    <div class="split" aria-label="80% treino, 20% teste"><div class="tr">treino 80%</div><div class="te">teste<br>20%</div></div>
     <p>O teste fica trancado: o modelo nunca vê esses exemplos enquanto aprende. No fim, ele classifica esses textos e as respostas são comparadas com os rótulos. Assim se mede se ele <b>aprendeu</b> ou só <b>decorou</b>, como no projeto de preço de apartamentos, avaliado em imóveis que o modelo não tinha visto.</p>
    </div>
    <div class="term">
