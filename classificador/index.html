@@ -262,13 +262,13 @@ nav.scroll{padding-left:max(5vw,16px,calc((100% - 1000px)/2));padding-right:max(
 </header>
 
 <nav class="scroll" aria-label="Seções">
- <a href="#ideia">A ideia</a><a href="#conceitos">Os conceitos</a><a href="#treino">Como o modelo aprende</a><a href="#comparacao">As três abordagens</a><a href="#passos">Passo a passo</a><a href="#chegada">Objetivo</a><a href="#como">Método de trabalho</a>
+ <a href="#ideia">Objetivo</a><a href="#conceitos">Conceitos</a><a href="#treino">Como o modelo aprende</a><a href="#comparacao">Abordagens do projeto</a><a href="#passos">Passo a passo</a><a href="#chegada">Resultado esperado</a><a href="#como">Método de trabalho</a>
 </nav>
 
 <section class="band" id="ideia">
  <div class="wrap two">
   <div>
-   <h2>A ideia: ensinar o computador a ler reclamações</h2>
+   <h2>Objetivo: ensinar o computador a ler reclamações</h2>
    <p>Uma loja grande recebe milhares de avaliações por dia. Ninguém consegue ler tudo, mas a empresa precisa saber <b>qual é o problema</b> de cada uma: foi atraso? veio o produto errado? quebrou?</p>
    <p>O projeto é criar um programa que lê o texto da avaliação e diz a categoria do problema. Os dados são reais: o conjunto público da <b>Olist</b>, no Kaggle, com cerca de 40 mil avaliações escritas em português por compradores de verdade.</p>
    <p>É o mesmo tipo de problema que marketplaces e lojas online resolvem todo dia.</p>
@@ -285,8 +285,7 @@ nav.scroll{padding-left:max(5vw,16px,calc((100% - 1000px)/2));padding-right:max(
 
 <section class="band" id="conceitos">
  <div class="wrap">
-  <h2>Os conceitos, sem palavra difícil</h2>
-  <p class="lead">Cada termo que vai aparecer no projeto, explicado do jeito mais simples possível. Volte aqui sempre que travar em algum.</p>
+  <h2>Conceitos</h2>
   <h3 class="grp">O básico de Machine Learning</h3>
   <div class="gloss">
    <div class="term pk">
@@ -447,8 +446,8 @@ nav.scroll{padding-left:max(5vw,16px,calc((100% - 1000px)/2));padding-right:max(
   </div>
 
   <div class="block">
-  <h3 class="bt">E o LLM + zero-shot, é qual tipo?</h3>
-  <p class="bsub">Nenhum dos dois, e o motivo ajuda a entender os três modelos.</p>
+  <h3 class="bt">Tipo de aprendizado de cada ferramenta do projeto</h3>
+  <p class="bsub">Onde cada abordagem se encaixa: supervisionado, não supervisionado, autossupervisionado ou nenhum deles.</p>
   <div class="two">
    <div>
     <p><b>Neste projeto, o LLM não aprende nada.</b> Ele só recebe a pergunta e responde, sem treinamento com as avaliações. Isso não é supervisionado nem não supervisionado: na área se chama <b>inferência</b>, que é usar um modelo pronto.</p>
@@ -474,8 +473,8 @@ nav.scroll{padding-left:max(5vw,16px,calc((100% - 1000px)/2));padding-right:max(
   </div>
 
   <div class="block">
-  <h3 class="bt">Lacunas ou próxima palavra?</h3>
-  <p class="bsub">Os dois treinam com texto sem rótulo. A diferença é quanto da frase o modelo pode ver quando tenta adivinhar.</p>
+  <h3 class="bt">Pré-treinamento dos modelos prontos</h3>
+  <p class="bsub">O BERTimbau e o LLM chegam ao projeto já treinados, por isso são chamados de <b>modelos pré-treinados</b>. Os dois aprenderam com texto sem rótulo; a diferença é quanto da frase o modelo vê quando tenta adivinhar.</p>
   <div class="ctx">
    <div class="ctxrow">
     <h4>BERTimbau: adivinhar palavras escondidas</h4>
@@ -589,7 +588,7 @@ nav.scroll{padding-left:max(5vw,16px,calc((100% - 1000px)/2));padding-right:max(
 
 <section class="band" id="comparacao">
  <div class="wrap">
-  <h2>As três abordagens, lado a lado</h2>
+  <h2>Abordagens do projeto</h2>
   <p class="lead">O coração do projeto é comparar as três no mesmo teste. Cada uma usa os rótulos de um jeito diferente.</p>
   <div class="block">
   <h3 class="bt">Resumo</h3>
@@ -607,25 +606,33 @@ nav.scroll{padding-left:max(5vw,16px,calc((100% - 1000px)/2));padding-right:max(
   </div>
 
   <div class="block">
-  <h3 class="bt">Classificador ou rede neural?</h3>
-  <p class="bsub">Não são opostos: respondem a perguntas diferentes.</p>
+  <h3 class="bt">Tarefa e arquitetura dos modelos</h3>
+  <p class="bsub">As três abordagens fazem a mesma tarefa, classificar. O que muda é a arquitetura de cada modelo.</p>
+  <p><b>Classificador</b> descreve a <b>tarefa</b>: o modelo recebe um texto e escolhe uma categoria. <b>Rede neural</b> descreve a <b>arquitetura</b>: como o modelo é construído por dentro. Os dois termos são independentes, e um classificador pode ou não ser uma rede neural.</p>
+  <div class="scroll">
+   <table>
+    <thead><tr><th>Modelo</th><th>Arquitetura</th><th>Como lê o texto</th><th>Como atua como classificador</th></tr></thead>
+    <tbody>
+     <tr><td>Regressão logística (com TF-IDF)</td><td><b>Modelo linear</b>, não é rede neural. Matematicamente, equivale a um único neurônio.</td><td>Cada palavra soma um peso, sem considerar a ordem (o chamado "saco de palavras"). O TF-IDF não é um modelo: é a etapa anterior, que transforma o texto em números.</td><td>É treinada diretamente com os rótulos.</td></tr>
+     <tr><td>BERTimbau</td><td><b>Rede neural</b> do tipo transformer, com 12 camadas.</td><td>Lê a frase inteira; cada camada combina o que a anterior encontrou.</td><td>No fine-tuning, recebe no topo uma camada de classificação (uma regressão logística), e o conjunto é treinado com os rótulos.</td></tr>
+     <tr><td>LLM</td><td><b>Rede neural</b> do mesmo tipo, muito maior e feita para gerar texto.</td><td>Lê a frase inteira, em ordem.</td><td>Recebe as categorias no próprio pedido (prompt) e responde com uma delas, sem treino.</td></tr>
+    </tbody>
+   </table>
+  </div>
   <div class="two">
    <div>
-    <p><b>Classificador</b> diz <b>o que o modelo faz</b>: recebe algo e escolhe uma categoria. É a tarefa. <b>Rede neural</b> diz <b>como ele funciona por dentro</b>: o tipo de máquina.</p>
-    <p class="ex">Comparação: "entregador" é o trabalho, "moto" ou "bicicleta" é o veículo. Dá para entregar com os dois.</p>
-    <p>No projeto, <b>as três abordagens são usadas como classificadores</b>. O que muda é a máquina:</p>
-    <p><b>Regressão logística</b> não é rede neural. Ela soma os pesos das palavras e decide, com cada palavra contando sozinha. O TF-IDF nem é modelo: é só a etapa que transforma texto em números. Curiosidade: a regressão logística é matematicamente igual a <b>um único neurônio</b>, por isso é chamada de ancestral das redes neurais.</p>
-    <p><b>BERTimbau</b> é rede neural, com camadas empilhadas que combinam o que a anterior encontrou. No fine-tuning, colocamos em cima dele uma camada pequena de classificação (no fundo, uma regressão logística) e treinamos tudo junto.</p>
-    <p><b>O LLM</b> é rede neural do mesmo tipo, só que enorme, criado para <b>gerar texto</b>. A gente pede para ele agir como classificador escrevendo a pergunta.</p>
-   </div>
-   <div>
+    <h3 style="margin-top:6px">Exemplo: uma frase com negação</h3>
     <div class="review">
      <q>Não demorou nada, mas veio quebrado.</q>
-     <p style="margin:16px 0 6px;font-size:16px"><b>Regressão logística:</b> vê "demorou" (puxa para atraso) e "quebrado" (puxa para defeito) e soma. Pode chutar <span class="pill">atraso</span>, porque não sabe que o "não" muda o sentido. Para ela, a frase é um saco de palavras soltas.</p>
-     <p style="margin:12px 0 0;font-size:16px"><b>BERTimbau e LLM:</b> leem a frase inteira em ordem, entendem que "não demorou" é elogio e respondem <span class="pill">defeito</span>.</p>
+     <p style="margin:16px 0 6px;font-size:16px"><b>Regressão logística:</b> "demorou" pesa para atraso e "quebrado" pesa para defeito. Como as palavras são somadas sem ordem, o "não" se perde, e a resposta pode ser <span class="pill">atraso</span>.</p>
+     <p style="margin:12px 0 0;font-size:16px"><b>BERTimbau e LLM:</b> leem a frase em ordem, reconhecem que "não demorou" é um elogio e respondem <span class="pill">defeito</span>.</p>
     </div>
-    <h3 style="margin-top:22px">Então por que testar o que não é rede neural?</h3>
-    <p>Porque ele é a <b>régua mínima</b>. Se o modelo simples, que treina em segundos e roda em qualquer computador, já acertar 85%, a rede neural precisa provar que o ganho dela compensa o custo a mais. Às vezes compensa, às vezes não, e descobrir isso com números é o objetivo do projeto.</p>
+   </div>
+   <div>
+    <h3 style="margin-top:6px">O modelo linear como linha de base</h3>
+    <p>Em comparações de modelos, o mais simples serve de <b>linha de base</b> (<i>baseline</i>): o resultado mínimo que os demais precisam superar.</p>
+    <p>A regressão logística treina em segundos e roda em qualquer computador. Se ela já acertar, por exemplo, 85%, as redes neurais precisam mostrar que o ganho compensa o custo a mais.</p>
+    <p class="ex">Medir essa diferença, em acerto e em custo, é o objetivo da comparação.</p>
    </div>
   </div>
   </div>
@@ -681,7 +688,7 @@ nav.scroll{padding-left:max(5vw,16px,calc((100% - 1000px)/2));padding-right:max(
 <section class="band goal" id="chegada">
  <div class="wrap two">
   <div>
-   <h2>Objetivo: a curva de aprendizado</h2>
+   <h2>Resultado esperado: a curva de aprendizado</h2>
    <p>O resultado final é um gráfico como este. Os modelos são treinados com <b>50, 100, 200 e 400</b> exemplos rotulados, e o acerto de cada um é medido no mesmo teste. O LLM não treina, então vira uma linha reta: a régua.</p>
    <p>A pergunta que o gráfico responde: <b>com quantos exemplos o modelo pequeno encosta no LLM?</b> Se for com 400, uma empresa pode classificar milhões de avaliações quase de graça em vez de pagar um LLM para cada uma.</p>
    <p>E se a curva não encostar, também é um resultado: ele mostra quanto de acerto o LLM compra e por quanto. Os dois finais são válidos, porque a conclusão vem de medição.</p>
