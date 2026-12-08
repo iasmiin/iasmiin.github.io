@@ -100,7 +100,11 @@
   .stages li.now::before { border-color: var(--pink); background: var(--pink); }
   .stages li em { font-style: normal; font-size: 12.5px; color: var(--muted); }
   .stages li.now em { color: var(--pink-ink); font-weight: 600; }
-  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 36px 0 0; padding: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+  .filters { display: flex; flex-direction: column; gap: 14px; margin: 36px 0 0; padding: 14px 16px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+  .fgroup { display: flex; flex-direction: column; gap: 8px; }
+  .fgroup + .fgroup { padding-top: 14px; border-top: 1px solid var(--line); }
+  .fgroup > span { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .fgroup > div { display: flex; flex-wrap: wrap; gap: 8px; }
   .filters button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border-radius: 99px; border: 1px solid var(--line);
     background: var(--bg); color: var(--ink); font: inherit; font-weight: 600; font-size: 14.5px; cursor: pointer; }
   .filters button:hover { border-color: var(--pink); color: var(--pink-ink); }
@@ -132,11 +136,15 @@
   </header>
 
   <nav class="filters" aria-label="Filtrar projetos por tema">
-    <button type="button" data-f="todos" aria-pressed="true">Todos os projetos <small>5</small></button>
-    <button type="button" data-f="andamento" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Em andamento <small>1</small></button>
-    <button type="button" data-f="ml" aria-pressed="false">Machine Learning e IA <small>3</small></button>
-    <button type="button" data-f="otim" aria-pressed="false">Otimização e dados geoespaciais <small>1</small></button>
-    <button type="button" data-f="controle" aria-pressed="false">Controle e automação <small>1</small></button>
+    <div class="fgroup" role="group" aria-labelledby="fg1"><span id="fg1">Visão geral</span><div>
+      <button type="button" data-f="todos" aria-pressed="true">Todos os projetos <small>5</small></button>
+      <button type="button" data-f="andamento" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Em andamento <small>1</small></button>
+    </div></div>
+    <div class="fgroup" role="group" aria-labelledby="fg2"><span id="fg2">Por tema</span><div>
+      <button type="button" data-f="ml" aria-pressed="false">Machine Learning e IA <small>3</small></button>
+      <button type="button" data-f="otim" aria-pressed="false">Otimização e dados geoespaciais <small>1</small></button>
+      <button type="button" data-f="controle" aria-pressed="false">Controle e automação <small>1</small></button>
+    </div></div>
   </nav>
 
   <section class="grp">
