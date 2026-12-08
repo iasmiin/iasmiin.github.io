@@ -42,10 +42,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-app
 .route p{margin:0;font-size:15px;line-height:1.5;color:#c6c8cd}
 .route .when{display:block;margin-top:8px;font-size:14px;color:#ff9ab8}
 .note{font-size:14px;color:#a2a4ab;margin:18px 0 0}
-nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
-nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:8px 14px;border-radius:999px;background:var(--card)}
-nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--pink);color:var(--bg);outline:none}
-@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
 h2{font-size:clamp(28px,3.4vw,38px);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px;font-weight:600;text-wrap:balance}
 h3{font-size:20px;line-height:1.25;margin:0 0 6px}
 p{margin:0 0 14px}
@@ -237,7 +233,41 @@ blockquote cite{font-style:normal;font-size:14px;color:var(--soft)}
   .theme .sun { display: none; }
   :root[data-theme="dark"] .theme .sun { display: block; }
   :root[data-theme="dark"] .theme .moon { display: none; }
-nav.scroll{padding-left:max(5vw,16px,calc((100% - 1000px)/2));padding-right:max(76px,calc((100% - 1000px)/2))}
+/* sumário */
+h2 .n,.bt .n,.grp .n{color:var(--pink);font-variant-numeric:tabular-nums;margin-right:.45em}
+.bt:has(.n)::before{display:none}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc a{display:flex;gap:8px;color:var(--soft);text-decoration:none;font-size:14px;line-height:1.35;padding:5px 10px;border-left:2px solid transparent}
+.toc a span{flex:none;min-width:1.7em;color:var(--soft);font-variant-numeric:tabular-nums}
+.toc > details > ol > li{margin-top:6px}
+.toc > details > ol > li > a{color:var(--ink);font-weight:600;font-size:15px}
+.toc li ol a{padding-left:18px}
+.toc a:hover{color:var(--pink)}
+.toc a:focus-visible{outline:2px solid var(--pink);outline-offset:1px}
+.toc a.on{color:var(--pink);border-left-color:var(--pink)}
+.toc a.on span{color:var(--pink)}
+.toc summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;font-weight:700}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+@media(min-width:1100px){
+ html{scroll-padding-top:24px}
+ .layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:48px;max-width:1200px;margin:0 auto;padding:0 max(5vw,16px);box-sizing:content-box}
+ .toc{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:40px 0 32px;scrollbar-width:thin}
+ .toc summary{pointer-events:none;margin:0 0 8px 12px}
+ .toc summary em{display:none}
+ .content .band{padding-inline:0}
+ .content .wrap{max-width:none}
+ .content .goal{padding-inline:clamp(20px,3vw,40px);border-radius:18px;border:1px solid var(--line);margin:24px 0 48px}
+ .hero .wrap,footer .wrap{max-width:1200px}
+}
+@media(max-width:1099px){
+ .toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 76px 10px max(5vw,16px)}
+ .toc summary{min-height:44px;padding:0 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);width:max-content;max-width:100%}
+ .toc summary::after{content:"";width:8px;height:8px;border:solid var(--soft);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+ .toc details[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+ .toc summary em{font-style:normal;font-weight:600;font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .toc details > ol{max-height:65vh;overflow:auto;margin-top:10px;padding-bottom:6px}
+}
 </style>
 </head>
 <body>
@@ -260,14 +290,29 @@ nav.scroll{padding-left:max(5vw,16px,calc((100% - 1000px)/2));padding-right:max(
  </div>
 </header>
 
-<nav class="scroll" aria-label="Seções">
- <a href="#ideia">Objetivo</a><a href="#conceitos">Conceitos</a><a href="#treino">Como o modelo aprende</a><a href="#comparacao">Abordagens do projeto</a><a href="#passos">Passo a passo</a><a href="#chegada">Resultado esperado</a>
-</nav>
+<div class="layout">
+<aside class="toc" aria-label="Sumário">
+ <details id="toc" open>
+  <summary><span>Sumário</span><em id="tocnow"></em></summary>
+  <ol>
+   <li><a href="#ideia"><span>1</span>Objetivo</a></li>
+   <li><a href="#conceitos"><span>2</span>Conceitos</a>
+     <ol><li><a href="#basico"><span>2.1</span>O básico de Machine Learning</a></li><li><a href="#ferramentas"><span>2.2</span>As ferramentas do projeto</a></li></ol></li>
+   <li><a href="#treino"><span>3</span>Como o modelo aprende</a>
+     <ol><li><a href="#supervisionado"><span>3.1</span>Aprendizado supervisionado</a></li><li><a href="#nao-supervisionado"><span>3.2</span>Aprendizado não supervisionado</a></li><li><a href="#tipo-aprendizado"><span>3.3</span>Tipo de aprendizado de cada ferramenta</a></li><li><a href="#pre-treinamento"><span>3.4</span>Pré-treinamento dos modelos prontos</a></li><li><a href="#treinados"><span>3.5</span>Como esses modelos foram treinados</a></li><li><a href="#por-dentro"><span>3.6</span>O treinamento por dentro</a></li><li><a href="#tres-ideias"><span>3.7</span>Três ideias que aparecem no treino</a></li></ol></li>
+   <li><a href="#comparacao"><span>4</span>Abordagens do projeto</a>
+     <ol><li><a href="#resumo"><span>4.1</span>Resumo</a></li><li><a href="#arquitetura"><span>4.2</span>Tarefa e arquitetura dos modelos</a></li><li><a href="#camadas"><span>4.3</span>As 12 camadas do BERTimbau</a></li></ol></li>
+   <li><a href="#passos"><span>5</span>Passo a passo</a></li>
+   <li><a href="#chegada"><span>6</span>Resultado esperado</a></li>
+  </ol>
+ </details>
+</aside>
+<main class="content">
 
 <section class="band" id="ideia">
  <div class="wrap two">
   <div>
-   <h2>Objetivo: ensinar o computador a ler reclamações</h2>
+   <h2><span class="n">1</span>Objetivo: ensinar o computador a ler reclamações</h2>
    <p>Uma loja grande recebe milhares de avaliações por dia. Ninguém consegue ler tudo, mas a empresa precisa saber <b>qual é o problema</b> de cada uma: foi atraso? veio o produto errado? quebrou?</p>
    <p>O projeto é criar um programa que lê o texto da avaliação e diz a categoria do problema. Os dados são reais: o conjunto público da <b>Olist</b>, no Kaggle, com cerca de 40 mil avaliações escritas em português por compradores de verdade.</p>
    <p>É o mesmo tipo de problema que marketplaces e lojas online resolvem todo dia.</p>
@@ -284,8 +329,8 @@ nav.scroll{padding-left:max(5vw,16px,calc((100% - 1000px)/2));padding-right:max(
 
 <section class="band" id="conceitos">
  <div class="wrap">
-  <h2>Conceitos</h2>
-  <h3 class="grp">O básico de Machine Learning</h3>
+  <h2><span class="n">2</span>Conceitos</h2>
+  <h3 class="grp" id="basico"><span class="n">2.1</span>O básico de Machine Learning</h3>
   <div class="gloss">
    <div class="term pk">
     <h3>Rótulo</h3>
@@ -309,7 +354,7 @@ nav.scroll{padding-left:max(5vw,16px,calc((100% - 1000px)/2));padding-right:max(
     <p><b>Matriz de confusão:</b> uma tabela que mostra o que ele confunde com o quê, por exemplo "defeito" com "produto errado".</p>
    </div>
   </div>
-  <h3 class="grp">As ferramentas do projeto</h3>
+  <h3 class="grp" id="ferramentas"><span class="n">2.2</span>As ferramentas do projeto</h3>
   <p class="lead" style="margin-top:6px">Cada abordagem é uma dupla: uma peça que faz o trabalho e outra que diz como ela é preparada ou usada.</p>
   <div class="pairs">
    <div class="pair">
@@ -375,10 +420,10 @@ nav.scroll{padding-left:max(5vw,16px,calc((100% - 1000px)/2));padding-right:max(
 
 <section class="band" id="treino">
  <div class="wrap">
-  <h2>Como o modelo aprende</h2>
+  <h2><span class="n">3</span>Como o modelo aprende</h2>
   <p class="lead">Os tipos de aprendizado, onde cada modelo do projeto se encaixa e o que acontece por dentro do treino.</p>
   <div class="block">
-  <h3 class="bt">Aprendizado supervisionado</h3>
+  <h3 class="bt" id="supervisionado"><span class="n">3.1</span>Aprendizado supervisionado</h3>
   <p class="bsub">Aprender com exemplos que já vêm com a resposta certa.</p>
   <div class="two">
    <div>
@@ -414,7 +459,7 @@ nav.scroll{padding-left:max(5vw,16px,calc((100% - 1000px)/2));padding-right:max(
   </div>
 
   <div class="block">
-  <h3 class="bt">Aprendizado não supervisionado</h3>
+  <h3 class="bt" id="nao-supervisionado"><span class="n">3.2</span>Aprendizado não supervisionado</h3>
   <p class="bsub">Aprender sem resposta certa: descobrir sozinho o que se parece com o quê.</p>
   <div class="two">
    <div>
@@ -445,7 +490,7 @@ nav.scroll{padding-left:max(5vw,16px,calc((100% - 1000px)/2));padding-right:max(
   </div>
 
   <div class="block">
-  <h3 class="bt">Tipo de aprendizado de cada ferramenta do projeto</h3>
+  <h3 class="bt" id="tipo-aprendizado"><span class="n">3.3</span>Tipo de aprendizado de cada ferramenta do projeto</h3>
   <p class="bsub">Onde cada abordagem se encaixa: supervisionado, não supervisionado, autossupervisionado ou nenhum deles.</p>
   <div class="two">
    <div>
@@ -472,7 +517,7 @@ nav.scroll{padding-left:max(5vw,16px,calc((100% - 1000px)/2));padding-right:max(
   </div>
 
   <div class="block">
-  <h3 class="bt">Pré-treinamento dos modelos prontos</h3>
+  <h3 class="bt" id="pre-treinamento"><span class="n">3.4</span>Pré-treinamento dos modelos prontos</h3>
   <p class="bsub">O BERTimbau e o LLM chegam ao projeto já treinados, por isso são chamados de <b>modelos pré-treinados</b>. Os dois aprenderam com texto sem rótulo; a diferença é quanto da frase o modelo vê quando tenta adivinhar.</p>
   <div class="ctx">
    <div class="ctxrow">
@@ -505,7 +550,7 @@ nav.scroll{padding-left:max(5vw,16px,calc((100% - 1000px)/2));padding-right:max(
   </div>
 
   <div class="block">
-  <h3 class="bt">Como esses modelos foram treinados de verdade</h3>
+  <h3 class="bt" id="treinados"><span class="n">3.5</span>Como esses modelos foram treinados de verdade</h3>
   <p class="bsub">As tarefas acima são reais: as frases são exemplos, mas o mecanismo é esse mesmo. Cada coluna conta a história de um modelo.</p>
   <div class="models">
    <div class="mcol">
@@ -561,7 +606,7 @@ nav.scroll{padding-left:max(5vw,16px,calc((100% - 1000px)/2));padding-right:max(
   </div>
 
   <div class="block">
-  <h3 class="bt">O treinamento por dentro</h3>
+  <h3 class="bt" id="por-dentro"><span class="n">3.6</span>O treinamento por dentro</h3>
   <p class="bsub">O ciclo que se repete milhares de vezes até o modelo acertar.</p>
   <p>Um modelo é uma conta com números ajustáveis, os <b>pesos</b>. Imagine um modelo minúsculo que só decide se uma avaliação é "atraso" ou não, olhando três palavras. Cada palavra tem um peso que diz quanto ela puxa para "atraso". <b>Treinar é encontrar os pesos certos.</b></p>
   <ol class="cycle">
@@ -576,7 +621,7 @@ nav.scroll{padding-left:max(5vw,16px,calc((100% - 1000px)/2));padding-right:max(
    <div class="scroll"><table><thead><tr><th>Palavra</th><th>Peso aprendido</th></tr></thead><tbody><tr><td>demorou</td><td class="pos">+2,3</td></tr><tr><td>prazo</td><td class="pos">+1,9</td></tr><tr><td>quebrado</td><td class="neg">−1,7</td></tr></tbody></table><p class="cap">Números de exemplo. Ninguém escreveu essas regras: o modelo descobriu a partir dos rótulos.</p></div>
   </div>
   </div>
-  <h3 class="grp">Três ideias que aparecem no treino</h3>
+  <h3 class="grp" id="tres-ideias"><span class="n">3.7</span>Três ideias que aparecem no treino</h3>
   <div class="gloss">
    <div class="term"><h3>Descida do gradiente</h3><p class="full">como ele sabe para que lado ajustar</p><p>Para cada peso, a matemática calcula se aumentar o peso faz o erro subir ou descer, e mexe para o lado que desce. É como descer uma montanha na neblina: não dá para ver o vale, mas dá para sentir a inclinação no pé e dar um passinho para baixo de cada vez. O tamanho do passo é a <b>taxa de aprendizado</b>: grande demais pula o vale, pequeno demais leva uma eternidade.</p></div>
    <div class="term"><h3>Do pequeno ao gigante</h3><p class="full">o mesmo ciclo, em escalas diferentes</p><p>A regressão logística tem alguns milhares de pesos e treina em segundos. O BERTimbau tem cerca de <b>110 milhões</b>, mas eles já começam bons, porque o modelo já sabe português: o fine-tuning só ajusta de leve. O LLM tem centenas de bilhões, e nada é treinado: só se pergunta.</p></div>
@@ -587,10 +632,10 @@ nav.scroll{padding-left:max(5vw,16px,calc((100% - 1000px)/2));padding-right:max(
 
 <section class="band" id="comparacao">
  <div class="wrap">
-  <h2>Abordagens do projeto</h2>
+  <h2><span class="n">4</span>Abordagens do projeto</h2>
   <p class="lead">O coração do projeto é comparar as três no mesmo teste. Cada uma usa os rótulos de um jeito diferente.</p>
   <div class="block">
-  <h3 class="bt">Resumo</h3>
+  <h3 class="bt" id="resumo"><span class="n">4.1</span>Resumo</h3>
   <p class="bsub">O que muda de uma abordagem para outra.</p>
   <div class="scroll">
    <table>
@@ -605,7 +650,7 @@ nav.scroll{padding-left:max(5vw,16px,calc((100% - 1000px)/2));padding-right:max(
   </div>
 
   <div class="block">
-  <h3 class="bt">Tarefa e arquitetura dos modelos</h3>
+  <h3 class="bt" id="arquitetura"><span class="n">4.2</span>Tarefa e arquitetura dos modelos</h3>
   <p class="bsub">As três abordagens fazem a mesma tarefa, classificar. O que muda é a arquitetura de cada modelo.</p>
   <p><b>Classificador</b> descreve a <b>tarefa</b>: o modelo recebe um texto e escolhe uma categoria. <b>Rede neural</b> descreve a <b>arquitetura</b>: como o modelo é construído por dentro. Os dois termos são independentes, e um classificador pode ou não ser uma rede neural.</p>
   <div class="scroll">
@@ -637,7 +682,7 @@ nav.scroll{padding-left:max(5vw,16px,calc((100% - 1000px)/2));padding-right:max(
   </div>
 
   <div class="block">
-  <h3 class="bt">As 12 camadas do BERTimbau</h3>
+  <h3 class="bt" id="camadas"><span class="n">4.3</span>As 12 camadas do BERTimbau</h3>
   <p class="bsub">Como uma rede neural é por dentro.</p>
   <div class="layers" style="margin-top:0">
    <div>
@@ -677,7 +722,7 @@ nav.scroll{padding-left:max(5vw,16px,calc((100% - 1000px)/2));padding-right:max(
 
 <section class="band" id="passos">
  <div class="wrap">
-  <h2>Passo a passo</h2>
+  <h2><span class="n">5</span>Passo a passo</h2>
   <p class="lead">As etapas do projeto, na ordem, com o que cada uma ensina e entrega. </p>
   <div class="progress"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div>
   <div id="stepsBox"></div>
@@ -687,7 +732,7 @@ nav.scroll{padding-left:max(5vw,16px,calc((100% - 1000px)/2));padding-right:max(
 <section class="band goal" id="chegada">
  <div class="wrap two">
   <div>
-   <h2>Resultado esperado: a curva de aprendizado</h2>
+   <h2><span class="n">6</span>Resultado esperado: a curva de aprendizado</h2>
    <p>O resultado final é um gráfico como este. Os modelos são treinados com <b>50, 100, 200 e 400</b> exemplos rotulados, e o acerto de cada um é medido no mesmo teste. O LLM não treina, então vira uma linha reta: a régua.</p>
    <p>A pergunta que o gráfico responde: <b>com quantos exemplos o modelo pequeno encosta no LLM?</b> Se for com 400, uma empresa pode classificar milhões de avaliações quase de graça em vez de pagar um LLM para cada uma.</p>
    <p>E se a curva não encostar, também é um resultado: ele mostra quanto de acerto o LLM compra e por quanto. Os dois finais são válidos, porque a conclusão vem de medição.</p>
@@ -707,6 +752,9 @@ nav.scroll{padding-left:max(5vw,16px,calc((100% - 1000px)/2));padding-right:max(
   </div>
  </div>
 </section>
+
+</main>
+</div>
 
 <footer class="band" style="padding-block:24px">
  <div class="wrap">Plano do projeto · dados: Brazilian E-Commerce Public Dataset by Olist (Kaggle) · modelo: neuralmind/bert-base-portuguese-cased (Hugging Face) · figuras de aprendizado supervisionado e não supervisionado adaptadas de Escovedo (2020a, 2020b)</div>
@@ -786,6 +834,25 @@ nav.scroll{padding-left:max(5vw,16px,calc((100% - 1000px)/2));padding-right:max(
       rotulo();
     });
   })();
+</script>
+<script>
+(function(){
+  var det=document.getElementById("toc"), now=document.getElementById("tocnow");
+  var mq=matchMedia("(min-width:1100px)");
+  function sync(){ det.open=mq.matches; }
+  sync(); mq.addEventListener("change",sync);
+  var links=[].slice.call(det.querySelectorAll("a"));
+  links.forEach(function(a){ a.addEventListener("click",function(){ if(!mq.matches) det.open=false; }); });
+  var alvos=links.map(function(a){ return document.getElementById(a.getAttribute("href").slice(1)); });
+  function marcar(){
+    var y=window.scrollY+120, at=0;
+    alvos.forEach(function(el,i){ if(el && el.getBoundingClientRect().top+window.scrollY<=y) at=i; });
+    links.forEach(function(a,i){ a.classList.toggle("on",i===at); if(i===at) a.setAttribute("aria-current","true"); else a.removeAttribute("aria-current"); });
+    var l=links[at]; now.textContent=l.textContent.replace(/^\s*[\d.]+/,function(m){return m+" ";});
+  }
+  var t; window.addEventListener("scroll",function(){ if(!t) t=requestAnimationFrame(function(){ t=null; marcar(); }); },{passive:true});
+  marcar();
+})();
 </script>
 </body>
 </html>
