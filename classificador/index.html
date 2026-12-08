@@ -36,8 +36,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-app
 .route li{position:relative;padding-top:46px}
 .route li::before{content:"";position:absolute;left:0;top:0;width:32px;height:32px;box-sizing:border-box;border-radius:50%;background:var(--sea);border:6px solid #b9bbc1;z-index:1}
 .route li:not(:last-child)::after{content:"";position:absolute;left:16px;top:13px;width:calc(100% + 20px);height:6px;border-radius:3px;background:#b9bbc1}
-.route li:nth-child(3)::after{background:linear-gradient(90deg,#b9bbc1,#ff5c8a)}
-.route li:last-child::before{border-color:#ff5c8a;background:#ff5c8a;box-shadow:0 0 0 6px rgba(255,92,138,.28)}
+.route li:last-child::before{border-color:#b9bbc1;border-style:dashed}
+.route li.atual::before{border-color:#ff5c8a;background:#ff5c8a;box-shadow:0 0 0 6px rgba(255,92,138,.28)}
+.route li.atual h3{color:#ff9ab8}
 .route h3{margin:0 0 4px;font-size:21px;font-weight:700;color:#fff}
 .route p{margin:0;font-size:15px;line-height:1.5;color:#c6c8cd}
 .route .when{display:block;margin-top:8px;font-size:14px;color:#ff9ab8}
@@ -218,7 +219,6 @@ blockquote cite{font-style:normal;font-size:14px;color:var(--soft)}
 @media(max-width:640px){
  .route{grid-template-columns:minmax(0,1fr);gap:22px}
  .route li:not(:last-child)::after{left:13px;top:16px;width:6px;height:calc(100% + 22px)}
- .route li:nth-child(3)::after{background:linear-gradient(180deg,#b9bbc1,#ff5c8a)}
  .route li{padding:0 0 0 46px}
  .route li::before{top:0}
  table{font-size:14px}th,td{padding:8px 6px}
@@ -268,6 +268,17 @@ h2 .n,.bt .n,.grp .n{color:var(--pink);font-variant-numeric:tabular-nums;margin-
  .toc summary em{font-style:normal;font-weight:600;font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .toc details > ol{max-height:65vh;overflow:auto;margin-top:10px;padding-bottom:6px}
 }
+/* resumo do projeto */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,30px);margin-top:10px}
+.sum-status{display:inline-flex;align-items:center;gap:10px;padding:6px 14px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:15px;color:var(--soft)}
+.sum-status b{color:var(--ink)}
+.sum .live{width:9px;height:9px;border-radius:50%;background:var(--pink);animation:pulso 1.8s ease-in-out infinite}
+@keyframes pulso{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.sum .live{animation:none}}
+.sum dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 28px;margin:20px 0 0}
+.sum dl div{border-top:1px solid var(--line);padding-top:12px}
+.sum dt{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pink);margin:0 0 4px}
+.sum dd{margin:0;font-size:16px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -282,7 +293,7 @@ h2 .n,.bt .n,.grp .n{color:var(--pink);font-variant-numeric:tabular-nums;margin-
   <h1>Classificador de reclamações de compradores</h1>
   <p class="lede">O plano do projeto, do dado bruto à conclusão. <b>Objetivo:</b> medir se um modelo pequeno, treinado com exemplos rotulados à mão, chega perto de um LLM, e quanto custa cada caminho.</p>
   <ol class="route" aria-label="Etapas do projeto">
-   <li><h3>Dados</h3><p>Baixar e entender as avaliações reais da Olist.</p></li>
+   <li class="atual"><h3>Dados</h3><p>Baixar e entender as avaliações reais da Olist.</p><span class="when">em andamento</span></li>
    <li><h3>Rótulos</h3><p>Criar as categorias e rotular 400 avaliações à mão.</p></li>
    <li><h3>Modelos</h3><p>Treinar e testar três abordagens, da mais simples à mais avançada.</p></li>
    <li><h3>Conclusão</h3><p>Comparar, entender os erros e publicar os resultados.</p></li>
@@ -295,6 +306,7 @@ h2 .n,.bt .n,.grp .n{color:var(--pink);font-variant-numeric:tabular-nums;margin-
  <details id="toc" open>
   <summary><span>Sumário</span><em id="tocnow"></em></summary>
   <ol>
+   <li><a href="#resumo-projeto"><span aria-hidden="true"></span>Resumo do projeto</a></li>
    <li><a href="#ideia"><span>1</span>Objetivo</a></li>
    <li><a href="#conceitos"><span>2</span>Conceitos</a>
      <ol><li><a href="#basico"><span>2.1</span>O básico de Machine Learning</a></li><li><a href="#ferramentas"><span>2.2</span>As ferramentas do projeto</a></li></ol></li>
@@ -304,10 +316,28 @@ h2 .n,.bt .n,.grp .n{color:var(--pink);font-variant-numeric:tabular-nums;margin-
      <ol><li><a href="#resumo"><span>4.1</span>Resumo</a></li><li><a href="#arquitetura"><span>4.2</span>Tarefa e arquitetura dos modelos</a></li><li><a href="#camadas"><span>4.3</span>As 12 camadas do BERTimbau</a></li></ol></li>
    <li><a href="#passos"><span>5</span>Passo a passo</a></li>
    <li><a href="#chegada"><span>6</span>Resultado esperado</a></li>
+   <li><a href="#como"><span>7</span>Método de trabalho</a></li>
   </ol>
  </details>
 </aside>
 <main class="content">
+
+<section class="band" id="resumo-projeto">
+ <div class="wrap">
+  <h2>Resumo do projeto</h2>
+  <div class="sum">
+   <div class="sum-status"><span class="live" aria-hidden="true"></span><b>Em andamento</b> · etapa 1 de 4: <b>Dados</b></div>
+   <dl>
+    <div><dt>Problema</dt><dd>Classificar automaticamente avaliações de compradores pelo tipo de problema: atraso, produto errado, defeito, entre outros.</dd></div>
+    <div><dt>Pergunta central</dt><dd>Com quantos exemplos rotulados um modelo pequeno chega perto de um LLM, e quanto custa cada caminho.</dd></div>
+    <div><dt>O que é comparado</dt><dd>TF-IDF + regressão logística, BERTimbau com fine-tuning e um LLM em zero-shot, todos no mesmo conjunto de teste.</dd></div>
+    <div><dt>Dados</dt><dd>Cerca de 40 mil avaliações públicas da Olist, em português; 400 delas rotuladas à mão.</dd></div>
+    <div><dt>Entregas</dt><dd>Código no GitHub, curva de aprendizado com 50, 100, 200 e 400 exemplos, tabela de acerto e custo por modelo e análise dos erros.</dd></div>
+    <div><dt>Ferramentas</dt><dd>Python, pandas, scikit-learn, Hugging Face Transformers e Google Colab.</dd></div>
+   </dl>
+  </div>
+ </div>
+</section>
 
 <section class="band" id="ideia">
  <div class="wrap two">
@@ -749,6 +779,17 @@ h2 .n,.bt .n,.grp .n{color:var(--pink);font-variant-numeric:tabular-nums;margin-
    <div>Quantos exemplos rotulados o modelo pequeno precisa para chegar perto do LLM?</div>
    <div>Quanto custa e quanto demora classificar 1.000 avaliações em cada abordagem?</div>
    <div>Quando os modelos erram, por quê? Ironia, duas reclamações juntas, texto muito curto?</div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="como">
+ <div class="wrap">
+  <h2><span class="n">7</span>Método de trabalho</h2>
+  <div class="how">
+   <div><h3>Conceito antes do código</h3><p>Cada etapa começa pelo entendimento do conceito e só depois vira código, escrito e revisado passo a passo. O objetivo é que cada linha tenha uma razão de existir e possa ser explicada.</p></div>
+   <div><h3>Um diário de decisões</h3><p>Um arquivo que registra cada escolha e o porquê: "'não recebi' foi juntado com 'atraso' porque…". Ele vira a base do README e documenta o raciocínio por trás do projeto.</p></div>
+   <div><h3>Histórico de verdade</h3><p>Commits pequenos ao longo das semanas, inclusive das tentativas que não deram certo. O histórico mostra como o projeto foi construído, etapa por etapa.</p></div>
   </div>
  </div>
 </section>
