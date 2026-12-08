@@ -464,7 +464,7 @@ h2 .n,.bt .n,.grp .n{color:var(--pink);font-variant-numeric:tabular-nums;margin-
   <div class="two">
    <div>
     <p>Aqui os dados <b>não têm rótulo</b>. O algoritmo não sabe qual é a resposta certa, então ele explora os dados e junta o que é parecido. O resultado são <b>grupos sem nome</b>: "grupo 1", "grupo 2"… Quem dá sentido a cada grupo é a pessoa que olha os exemplos dentro dele.</p>
-    <p>No projeto, ele pode entrar <b>antes de rotular</b>: agrupar as avaliações por semelhança e ler alguns exemplos de cada grupo para descobrir quais tipos de reclamação existem de verdade nos dados, em vez de chutar as categorias. Veja o passo opcional no plano.</p>
+    <p>No projeto, ele pode entrar <b>antes de rotular</b>: agrupar as avaliações por semelhança e ler alguns exemplos de cada grupo para descobrir quais tipos de reclamação existem de verdade nos dados, em vez de chutar as categorias. Esse passo opcional aparece na seção 5, Passo a passo.</p>
    </div>
    <blockquote>
     <p>Não existe a informação dos rótulos históricos [...]. Dessa forma, o algoritmo não recebe durante o treinamento os resultados esperados, e deve descobrir por meio da exploração dos dados, os possíveis relacionamentos entre eles. <mark>Este processo de aprendizado busca agrupar os dados em função das similaridades que apresentam entre si.</mark></p>
@@ -608,7 +608,7 @@ h2 .n,.bt .n,.grp .n{color:var(--pink);font-variant-numeric:tabular-nums;margin-
   <div class="block">
   <h3 class="bt" id="por-dentro"><span class="n">3.6</span>O treinamento por dentro</h3>
   <p class="bsub">O ciclo que se repete milhares de vezes até o modelo acertar.</p>
-  <p>Um modelo é uma conta com números ajustáveis, os <b>pesos</b>. Imagine um modelo minúsculo que só decide se uma avaliação é "atraso" ou não, olhando três palavras. Cada palavra tem um peso que diz quanto ela puxa para "atraso". <b>Treinar é encontrar os pesos certos.</b></p>
+  <p>Um modelo é uma conta com números ajustáveis, os <b>pesos</b>. No exemplo a seguir, um modelo minúsculo decide apenas se uma avaliação é "atraso" ou não, com base em três palavras. Cada palavra tem um peso que diz quanto ela puxa para "atraso". <b>Treinar é encontrar os pesos certos.</b></p>
   <ol class="cycle">
    <li><b>Chuta</b>Lê "demorou demais, passou do prazo", soma os pesos e responde "50% de chance de ser atraso".</li>
    <li><b>Compara</b>O rótulo era "atraso", ou seja, 100%. Ele errou por 50%. Essa medida do erro se chama <i>perda</i>.</li>
