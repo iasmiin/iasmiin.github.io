@@ -39,6 +39,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-app
 .route li:last-child::before{border-color:#b9bbc1;border-style:dashed}
 .route li.atual::before{border-color:#ff5c8a;background:#ff5c8a;box-shadow:0 0 0 6px rgba(255,92,138,.28)}
 .route li.atual h3{color:#ff9ab8}
+.route li.feito::before{background:#b9bbc1}
+.route li.feito .when{color:#a2a4ab}
 .route h3{margin:0 0 4px;font-size:21px;font-weight:700;color:#fff}
 .route p{margin:0;font-size:15px;line-height:1.5;color:#c6c8cd}
 .route .when{display:block;margin-top:8px;font-size:14px;color:#ff9ab8}
@@ -279,6 +281,8 @@ h2 .n,.bt .n,.grp .n{color:var(--pink);font-variant-numeric:tabular-nums;margin-
 .sum dl div{border-top:1px solid var(--line);padding-top:12px}
 .sum dt{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pink);margin:0 0 4px}
 .sum dd{margin:0;font-size:16px;line-height:1.5}
+.sum dd a{color:light-dark(#0277b6,#4aa3e0);font-weight:600;text-decoration:none}
+.sum dd a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -293,8 +297,8 @@ h2 .n,.bt .n,.grp .n{color:var(--pink);font-variant-numeric:tabular-nums;margin-
   <h1>Classificador de reclamações de compradores</h1>
   <p class="lede">O plano do projeto, do dado bruto à conclusão. <b>Objetivo:</b> medir se um modelo pequeno, treinado com poucos exemplos rotulados, chega perto de um LLM, e quanto custa cada caminho.</p>
   <ol class="route" aria-label="Etapas do projeto">
-   <li class="atual"><h3>Dados</h3><p>Baixar e entender as avaliações reais da Olist.</p><span class="when">em andamento</span></li>
-   <li><h3>Rótulos</h3><p>Criar as categorias e rotular 400 avaliações.</p></li>
+   <li class="feito"><h3>Dados</h3><p>Baixar e entender as avaliações reais da Olist.</p><span class="when">concluída</span></li>
+   <li class="atual"><h3>Rótulos</h3><p>Criar as categorias e rotular 400 avaliações.</p><span class="when">em andamento</span></li>
    <li><h3>Modelos</h3><p>Treinar e testar três abordagens, da mais simples à mais avançada.</p></li>
    <li><h3>Conclusão</h3><p>Comparar, entender os erros e publicar os resultados.</p></li>
   </ol>
@@ -326,13 +330,13 @@ h2 .n,.bt .n,.grp .n{color:var(--pink);font-variant-numeric:tabular-nums;margin-
  <div class="wrap">
   <h2>Resumo do projeto</h2>
   <div class="sum">
-   <div class="sum-status"><span class="live" aria-hidden="true"></span><b>Em andamento</b> · etapa 1 de 4: <b>Dados</b></div>
+   <div class="sum-status"><span class="live" aria-hidden="true"></span><b>Em andamento</b> · etapa 2 de 4: <b>Rótulos</b></div>
    <dl>
     <div><dt>Problema</dt><dd>Classificar automaticamente avaliações de compradores pelo tipo de problema: atraso, produto errado, defeito, entre outros.</dd></div>
     <div><dt>Pergunta central</dt><dd>Com quantos exemplos rotulados um modelo pequeno chega perto de um LLM, e quanto custa cada caminho.</dd></div>
     <div><dt>O que é comparado</dt><dd>TF-IDF + regressão logística, BERTimbau com fine-tuning e um LLM em zero-shot, todos no mesmo conjunto de teste.</dd></div>
     <div><dt>Dados</dt><dd>Cerca de 40 mil avaliações públicas da Olist, em português; 400 delas rotuladas. O conjunto de teste é rotulado manualmente, para que a comparação com o LLM seja justa.</dd></div>
-    <div><dt>Entregas</dt><dd>Código no GitHub, curva de aprendizado com 50, 100, 200 e 400 exemplos, tabela de acerto e custo por modelo e análise dos erros.</dd></div>
+    <div><dt>Entregas</dt><dd><a href="https://github.com/iasmiin/classificador-reclamacoes">Código no GitHub</a>, curva de aprendizado com 50, 100, 200 e 400 exemplos, tabela de acerto e custo por modelo e análise dos erros.</dd></div>
     <div><dt>Ferramentas</dt><dd>Python, pandas, scikit-learn, Hugging Face Transformers e Google Colab.</dd></div>
    </dl>
   </div>
@@ -816,7 +820,7 @@ h2 .n,.bt .n,.grp .n{color:var(--pink);font-variant-numeric:tabular-nums;margin-
   ["Conclusão","Curva de aprendizado, erros e publicação","Treinar os dois modelos com 50, 100, 200 e 400 exemplos para desenhar a curva. Ler os erros e agrupar por motivo. Escrever o README e uma página com os resultados.","análise de erros, comunicação de resultados","projeto publicado no GitHub, com página de resultados"]
  ];
  // Situação de cada etapa: atualize FEITAS e ATUAL conforme o projeto avança.
- const FEITAS=[], ATUAL=0;
+ const FEITAS=[0], ATUAL=1;
  const box=document.getElementById("stepsBox");
  let html="",last="";
  steps.forEach((s,i)=>{

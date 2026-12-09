@@ -100,6 +100,8 @@
   .stages li.now::before { border-color: var(--pink); background: var(--pink); }
   .stages li em { font-style: normal; font-size: 12.5px; color: var(--muted); }
   .stages li.now em { color: var(--pink-ink); font-weight: 600; }
+  .stages li.done::before { border-color: var(--muted); background: var(--muted); }
+  .stages li.done { color: var(--muted); }
   .filters { display: flex; flex-direction: column; gap: 14px; margin: 36px 0 0; padding: 14px 16px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
   .fgroup { display: flex; flex-direction: column; gap: 8px; }
   .fgroup + .fgroup { padding-top: 14px; border-top: 1px solid var(--line); }
@@ -157,11 +159,12 @@
       <div class="chips"><span>Python</span><span>scikit-learn</span><span>PyTorch</span><span>BERTimbau</span><span>LLM</span><span>Avaliação de modelos</span></div>
       <div class="actions">
         <a class="btn primary" href="classificador/">Ver o plano do projeto</a>
+        <a class="btn" href="https://github.com/iasmiin/classificador-reclamacoes">Código no GitHub</a>
       </div>
     </div>
     <ol class="stages" aria-label="Etapas do projeto">
-      <li class="now">Dados<em>em andamento</em></li>
-      <li>Rótulos<em>a fazer</em></li>
+      <li class="done">Dados<em>concluída</em></li>
+      <li class="now">Rótulos<em>em andamento</em></li>
       <li>Modelos<em>a fazer</em></li>
       <li>Conclusão<em>a fazer</em></li>
     </ol>
